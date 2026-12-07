@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金铲铲 S19 合奏阵容分析器</title>
+<style>
+:root{--bg:#0f1117;--card:#181b24;--line:#2a2f3d;--tx:#e6e8ee;--mut:#8b91a3;--acc:#f5c451;
+--c1:#9aa0a6;--c2:#3fb950;--c3:#3a8dff;--c4:#b86bff;--c5:#f5c451;--c7:#ff5d8f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+header h1{margin:4px 0 2px;font-size:22px}header p{margin:0;color:var(--mut)}
+h2{font-size:17px;margin:22px 0 10px}h2 small{color:var(--mut);font-weight:400;font-size:12px;margin-left:6px}
+h4{margin:0 0 6px;font-size:13px;color:var(--mut);font-weight:500}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 8px 3px 4px;margin:3px;border-radius:7px;border:1.5px solid var(--line);background:#1f2330;cursor:pointer;user-select:none;font-size:13px;white-space:nowrap}
+.chip b{font-size:11px;min-width:16px;height:16px;border-radius:4px;display:inline-grid;place-items:center;color:#111}
+.c1 b{background:var(--c1)}.c2 b{background:var(--c2)}.c3 b{background:var(--c3)}.c4 b{background:var(--c4)}.c5 b{background:var(--c5)}.c7 b{background:var(--c7)}
+.chip.on{border-color:var(--acc);background:#3a3420}
+.chip.co{box-shadow:inset 0 -2px 0 var(--acc)}
+.chip.keep{border-color:var(--c2)}
+.chip.x::after{content:"✕";margin-left:4px;color:var(--mut);font-size:11px}
+.chip.emb{padding-left:8px;border-color:var(--c4)}
+.combos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:10px}
+.combo{text-align:left;background:#1f2330;border:1.5px solid var(--line);border-radius:9px;padding:7px;color:var(--tx);cursor:pointer;line-height:1.9}
+.combo.sel{border-color:var(--acc);background:#3a3420}.combo.dim{opacity:.28}
+.combo .no{font-weight:700;color:var(--acc);margin-right:6px}
+.mini{font-size:12px;padding:1px 5px;margin:0 2px;border-radius:4px;background:#2a2f3d;border-left:3px solid}
+.mini.c1{border-color:var(--c1)}.mini.c2{border-color:var(--c2)}.mini.c3{border-color:var(--c3)}.mini.c4{border-color:var(--c4)}.mini.c5{border-color:var(--c5)}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+label{color:var(--mut);font-size:13px}select{background:#1f2330;color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:4px 6px;font-size:13px}
+button.lnk{background:none;border:0;color:var(--acc);cursor:pointer;font-size:13px}
+details summary{cursor:pointer;color:var(--acc)}
+.board{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.bh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.badge{font-size:12px;padding:1px 8px;border-radius:10px;background:#262b38;color:var(--mut)}.badge.ok{background:#1d3b26;color:#7ee19a}.badge.bad{background:#4a1d24;color:#ff8f9f}
+.traits{margin-top:6px}
+.tt{display:inline-block;margin:3px;padding:2px 8px;border-radius:6px;font-size:12px;background:#262b38}
+.tt small{color:var(--mut)}.tt em{font-style:normal;color:var(--tx);font-weight:700}
+.tt.t1{background:#4a3b2a}.tt.t2{background:#5a5f6e}.tt.t3{background:#6b5a1e}.tt.t4{background:linear-gradient(90deg,#3b6e8f,#7a4f9a)}
+.tt.u{background:#3b2340}.tt.off{opacity:.4}
+.trans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.hint{color:var(--mut);font-size:12px}.warn{color:#ff8f9f}.loading{padding:30px;text-align:center;color:var(--mut)}
+input#search{width:100%;max-width:420px;background:#1f2330;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:16px;margin-bottom:6px}
+.chip i{font-style:normal;font-size:11px;margin-left:1px}
+.mt{margin-top:8px}.mt b{font-size:22px;color:var(--acc)}.mt b.okc{color:#7ee19a}
+.bar{height:6px;background:#262b38;border-radius:3px;margin:6px 0;overflow:hidden}.bar span{display:block;height:100%;background:var(--acc)}
+details.tr{margin-top:8px}details.tr summary{font-size:13px}details.tr .trans{margin-top:8px}
+.tips ol,.tips ul{margin:8px 0;padding-left:20px}.tips li{margin:4px 0}.tips small{color:var(--mut);margin-left:6px}.tips summary{font-weight:600}
+#comboTitle{margin-top:18px;font-size:15px}
+footer{margin:30px 0 10px;color:var(--mut);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>🎵 金铲铲 S19 合奏阵容分析器</h1>
+  <p>棱彩音乐盛典 · 合奏十七：点 2 个合奏棋子锁定本局组合 → 9 级解锁史密奇阵容 → 变阵 → 速 10 娑娜 + 史密奇大成</p>
+</header>
+
+<div class="panel">
+  <h4>第一步：点选本局带「合奏」的棋子（点 2~3 个通常就能锁定组合）<button class="lnk" id="clearPick">清空</button></h4>
+  <div id="pickChips"></div>
+  <p class="hint" id="matchInfo"></p>
+  <details><summary>或直接从 40 组合奏组合里选</summary><div class="combos" id="combos"></div></details>
+</div>
+
+<div class="panel" id="boardPanel">
+  <h4>第二步（可选）：当前阵容 · 锁定后求解会围绕它补齐 <button class="lnk" id="clearBoard">清空</button></h4>
+  <input id="search" placeholder="搜索棋子或羁绊，如 加里奥 / 爵士乐" autocomplete="off">
+  <div id="searchRes"></div>
+  <div id="pinList"></div>
+  <div id="meter"></div>
+</div>
+
+<div class="panel">
+  <h4>第三步（可选）：调整条件</h4>
+  <div class="row">
+    <label>解锁人口 <select id="unlockSize"><option>8</option><option>9</option><option>10</option></select></label>
+    <label>上场合奏 ≥ <select id="collabMin"><option value="0">不限</option><option>3</option><option>4</option><option>5</option></select></label>
+    <label>解锁最高费用 <select id="unlockMaxCost"><option>3</option><option>4</option><option>5</option></select></label>
+    <label>大成人口 <select id="finalSize"><option>9</option><option>10</option></select></label>
+    <label>娑娜选乐队 <select id="sonaBand"></select></label>
+    <label>K/DA 每个按几星 <select id="kdaStars"><option>1</option><option>2</option><option>3</option></select></label>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <label><input type="checkbox" id="collabCounts"> 合奏羁绊计入 9 个</label>
+    <label><input type="checkbox" id="finalAllowLocked"> 大成可用所有需解锁棋子</label>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <select id="banSel"></select><span id="banList"></span>
+    <select id="embSel"></select><span id="embList"></span>
+  </div>
+  <details style="margin-top:10px"><summary>已解锁的棋子（解锁/大成都会用到；默认勾了 8 级单顶解锁的吸血鬼，悬停看解锁条件）</summary><div id="unlockedChips"></div></details>
+</div>
+
+<details class="panel tips">
+  <summary>📒 打法要点（整理自小红书 @打谷叮（攻略版）的帖子和评论）</summary>
+  <ol>
+    <li>开局进野怪时就看本局合奏是谁，在这里点 2 个锁定组合。</li>
+    <li>过渡顺滑可以贪 5 合奏，否则 9 人口 + 3 合奏凑 9 羁绊，9 级解锁史密奇。</li>
+    <li>解锁后不停留，速 10 解锁琴女，音乐总监选 K/DA。</li>
+    <li>大成核心：琴女 + 史密奇 + 两张合奏 + 强力四五费。常见搭配：吸血鬼 + 梅尔 + 芮尔、蒙多 + 蕾欧娜 + 奎桑提、加里奥 + 努努。</li>
+    <li>8 级前排只站 1 个人打一回合解锁吸血鬼；8 级有条件可三连败锁血解锁洛。</li>
+    <li>强化优先经济；装备两件回蓝 + 一套大剑战士装 + 偷偷，有就合；合奏棋子两星即可，多发的卖掉。</li>
+  </ol>
+  <p><b>公式（评论区）：6 个人开 7 个羁绊，剩下 3 人再开 2 个。</b>不依赖合奏的 6 人 7 羁绊底子：</p>
+  <ul class="cores">
+    <li>伊泽瑞尔 吉格斯 妮蔻 梅尔 莉莉娅 贾克斯 <small>K/DA 法师 返场 保镖 疾风 R&B 心之钢</small></li>
+    <li>内瑟斯 凯隐 卡特琳娜 吉格斯 梅尔 贾克斯 <small>古典乐 保镖 舞者 疾风 法师 心之钢 R&B</small></li>
+    <li>艾克 加里奥 古拉加斯 卢锡安 妮蔻 瑟提 <small>K/DA 重装 天才 爵士乐 主唱 返场 心之钢（全 ≤3 费）</small></li>
+    <li>古拉加斯 妮蔻 斯维因 梅尔 瑟提 艾克 <small>K/DA 主唱 天才 法师 重装 心之钢 R&B</small></li>
+  </ul>
+</details>
+
+<div id="comboTitle"></div>
+<div id="out"></div>
+
+<footer>
+  数据：S19 版本 19.1（弈子/羁绊来自 op.gg，合奏 40 组来自 mobalytics，解锁条件来自 seemeta）。金铲铲与端游数值、译名可能略有出入，可在 data.js 里修改。<br>
+  羁绊译名按金铲铲（保镖/返场/重装/疾风/制作人）。史密奇解锁：同时激活 9 个以上非独有羁绊。娑娜解锁：合奏弈子在玩家对战中累计获得 20 次鼓舞。
+</footer>
+</div>
+<!--SCRIPTS-->
+</body>
+</html>
