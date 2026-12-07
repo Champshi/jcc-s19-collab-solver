@@ -135,50 +135,65 @@ input[type=checkbox]{accent-color:var(--gold);width:16px;height:16px}
 <style>
 #comboTitle{margin:22px 0 4px;font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
 h2{font-size:18px;margin:26px 0 12px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}h2 small{color:var(--mut);font-weight:400;font-size:12px}
-.board{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
-.board.top{border-color:#5a4a22;box-shadow:0 0 0 1px #5a4a2255,0 18px 40px -24px #f0c06055}
-.bh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}.bh>b{font-size:15px;margin-right:4px}
-.badge{font-size:12px;padding:2px 9px;border-radius:99px;background:#232a3b;color:var(--mut)}.badge.ok{background:#173526;color:var(--ok)}.badge.bad{background:#3d1820;color:var(--bad)}
-.grade{margin-left:auto;font-weight:800;font-size:20px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#232a3b}
-.grade.S{background:linear-gradient(135deg,#f0c060,#ff8a5c);color:#1a1000}.grade.A{background:#1e3b2c;color:var(--ok)}.grade.B{background:#1c2f48;color:var(--back)}
-.lane{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;align-items:center;margin:2px 0}
-.lane>span{font-size:11px;color:var(--mut);text-align:center;border-radius:6px;padding:3px 0}
-.lane.f>span{background:#3a2016;color:var(--front)}.lane.b>span{background:#132a3a;color:var(--back)}
-.traits{margin-top:8px}
-.tt{display:inline-block;margin:3px;padding:2px 8px;border-radius:6px;font-size:12px;background:#232a3b}
-.tt small{color:var(--mut)}.tt em{font-style:normal;color:var(--tx);font-weight:700}
-.tt.t1{background:#4a3a28}.tt.t2{background:#55607a}.tt.t3{background:#6e5a1c}.tt.t4{background:linear-gradient(90deg,#2f6f93,#7a4f9a)}
-.tt.u{background:#3b2340}.tt.off{opacity:.4}
-.scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 4px}
-.sc{background:#0f131c;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.board{background:linear-gradient(180deg,#172019,#111712);border:1px solid #2c3a2e;border-radius:18px;padding:16px;margin-bottom:14px}
+.board.top{border-color:#6a5a2a;box-shadow:0 0 0 1px #6a5a2a66,0 20px 44px -26px #f0c06066}
+.bh{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.bh h3{margin:0;font-size:20px;line-height:1.2}.bh p{margin:4px 0 0;color:#a9b5a8;font-size:14px}
+.grade{flex:none;font-weight:800;font-size:22px;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:#26302a;color:var(--mut)}
+.grade.S{background:linear-gradient(135deg,#f0c060,#ff8a5c);color:#1a1000}.grade.A{background:#1f4430;color:var(--ok)}.grade.B{background:#1c2f48;color:var(--back)}.grade.C{background:#3a2f18;color:#e0b060}
+.meta{margin:12px 0 10px;color:#b9c4b8;font-size:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{padding:3px 10px;border-radius:8px;font-weight:700;border:1px solid #3b6a4a;background:#1d3a28;color:#bfeccc}.tag.bad{border-color:#6a3b44;background:#3a1d24;color:#ffb3bf}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 8px}
+@media(min-width:900px){.tiles{grid-template-columns:repeat(10,minmax(0,1fr))}}
+.tile{text-align:center;cursor:default}
+.face{position:relative;aspect-ratio:1;border-radius:12px;display:grid;place-items:center;border:2px solid;overflow:hidden}
+.face span{font-size:clamp(20px,5vw,28px);font-weight:800;color:#fff;text-shadow:0 2px 6px #0008}
+.face b{position:absolute;left:4px;top:4px;font-size:12px;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;background:#000a;color:#fff}
+.face i{position:absolute;right:0;bottom:0;font-style:normal;font-size:12px;padding:2px 6px;border-radius:8px 0 10px 0;background:#f0d070;color:#2a2000;font-weight:700}
+.face i.add{background:#bfe8c8;color:#173520}
+.tile.c1 .face{border-color:#8c95a3;background:linear-gradient(135deg,#4b5363,#2a2f3a)}.tile.c2 .face{border-color:#3fb67d;background:linear-gradient(135deg,#2f7a55,#1b3a2b)}
+.tile.c3 .face{border-color:#4a9dff;background:linear-gradient(135deg,#2e5f9e,#1a2c48)}.tile.c4 .face{border-color:#c07bff;background:linear-gradient(135deg,#7a46a8,#34204a)}
+.tile.c5 .face{border-color:#f0c060;background:linear-gradient(135deg,#a8782a,#4a3412)}.tile.c7 .face{border-color:#ff7aa2;background:linear-gradient(135deg,#c04a78,#5a2a6a 60%,#a8782a)}
+.nm{margin-top:4px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.us{font-size:11px;color:var(--mut)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.pill{padding:5px 12px;border-radius:10px;border:1px solid #33503c;background:#1a2a20;font-size:14px}.pill b{margin-right:6px}
+.pill.t1 b{color:#c9e8d0}.pill.t2{border-color:#6a5a2a;background:#2a2412}.pill.t2 b{color:var(--gold)}.pill.t3,.pill.t4{border-color:#8a6a1a;background:#3a2c0c}.pill.t3 b,.pill.t4 b{color:#ffd878}
+.trans{margin-top:10px;background:#0f150f;border:1px solid #2c3a2e;border-radius:10px;padding:10px 12px}
+.trans p{margin:4px 0;font-size:14px;line-height:1.6}.trans b{margin-right:10px}
+.trans.flat{background:none;border:0;padding:4px 0}.trans.flat p:first-child{display:none}
+.guest{margin:4px 0;font-size:14px}.guest b{margin-right:10px}
+.scores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 6px}
+.sc{background:#0f150f;border:1px solid #2c3a2e;border-radius:10px;padding:8px 10px}
 .sc div{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}.sc div b{font-size:16px;color:var(--tx)}
-.sc .bar{height:6px;margin:6px 0 0}.sc.f .bar span{background:linear-gradient(90deg,#ff6a3d,var(--front))}.sc.b .bar span{background:linear-gradient(90deg,#3d8bff,var(--back))}
-.ana{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
-.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-top:8px}
-.it{background:#0f131c;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
-.it h5{margin:0 0 6px;font-size:13px;display:flex;gap:6px;align-items:center}.it h5 em{font-style:normal;font-size:11px;color:var(--mut);margin-left:auto}
-.it h5 .lb{font-size:11px;padding:1px 6px;border-radius:5px;background:#2e2714;color:var(--gold)}
-.it ul{margin:0;padding:0;list-style:none}.it li{display:flex;justify-content:space-between;gap:6px;font-size:13px;padding:2px 0}
-.it li small{color:var(--mut);font-size:11px;white-space:nowrap}
-.prio{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;counter-reset:p}
-.prio span{counter-increment:p;font-size:12px;padding:3px 9px 3px 4px;border-radius:99px;background:#232a3b}
-.prio span::before{content:counter(p);display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--gold);color:#1a1300;font-weight:700;margin-right:5px;font-size:11px}
-.prio span small{color:var(--mut)}
-.comps{margin-top:8px;font-size:12px;color:var(--mut)}.comps b{color:var(--tx);font-weight:600;margin-right:2px}
-.wn{margin:6px 0 0;padding:6px 10px;border-radius:8px;background:#3d182033;border:1px solid #3d1820;color:#ffb3bf;font-size:12px}
+.sc .bar{height:6px;margin:6px 0 0}.sc.f .bar span{background:linear-gradient(90deg,#ff6a3d,var(--front))}.sc.b .bar span{background:linear-gradient(90deg,#3d8bff,var(--back))}.sc.u .bar span{background:linear-gradient(90deg,#3fb67d,#9be8b8)}
+.wn{margin:6px 0 0;padding:6px 10px;border-radius:8px;background:#3d182033;border:1px solid #3d1820;color:#ffb3bf;font-size:13px}
+.adv h4{margin:14px 0 6px;font-size:17px}.adv p{margin:4px 0;color:#c9d3c8;font-size:14px;line-height:1.7}
+.first{display:flex;gap:12px;margin-top:12px;padding:12px;border-radius:12px;border:1px solid #6a5a2a;background:#2a2412}
+.ico{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;border:1px solid #fff2}
+.ico.mana{background:linear-gradient(135deg,#2a5ac8,#14204a)}.ico.tank{background:linear-gradient(135deg,#8a8f9a,#3a3f4a)}.ico.ap{background:linear-gradient(135deg,#8a3ac8,#3a1450)}.ico.ad{background:linear-gradient(135deg,#c84a3a,#4a1a14)}
+.ft{font-size:16px}.ft em{font-style:normal;color:var(--gold);font-weight:700}.ft b{margin:0 4px}.ft span{color:var(--ok);font-weight:600}
+.cp{color:#a9b5a8;font-size:14px;margin-top:2px}.why{color:#a9b5a8;font-size:13px;margin-top:4px;line-height:1.6}
+details.more{margin-top:12px}details.more>summary{color:var(--ok);font-size:15px}
+.order{list-style:none;margin:10px 0 0;padding:0}.order li{display:flex;gap:10px;align-items:flex-start;padding:8px 0}
+.order .no{color:var(--gold);font-weight:700;width:22px;flex:none;padding-top:10px}
+.funcs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.funcs span{font-size:13px;padding:3px 10px;border-radius:99px;border:1px solid #3b6a4a;background:#1d3a28;color:#bfeccc}.funcs span.no{border-color:#6a3b44;background:#3a1d24;color:#ffb3bf}
+.holds{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:8px}
+.hold{border:1px solid #2c3a2e;border-radius:12px;padding:12px;background:#0f150f}.hold h5{margin:0 0 8px;font-size:16px}
+.ir{display:flex;gap:10px;align-items:center;margin:8px 0}.ir .ico{width:38px;height:38px;font-size:15px}.ir b{font-size:15px}.ir small{display:block;color:#a9b5a8;font-size:12px}
+.fx{font-style:normal;font-size:11px;margin-left:6px;padding:1px 6px;border-radius:6px;background:#2a2412;color:var(--gold)}
+.alt{color:var(--ok);font-size:13px;margin-top:6px}
+.comps{margin-top:10px;font-size:13px;color:var(--mut)}.comps b{color:var(--tx);font-weight:600;margin-right:2px}
 details.tr{margin-top:10px}details.tr summary{font-size:13px}
-.trans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:8px;background:#0f131c;border:1px solid var(--line);border-radius:10px;padding:10px}
-.trans h4{margin:0 0 6px;font-size:12px;color:var(--mut);font-weight:500}
 .loading{padding:40px;text-align:center;color:var(--mut)}
 footer{margin:34px 0 0;color:var(--mut);font-size:12px;line-height:1.8}
-@media(max-width:600px){.scores{grid-template-columns:minmax(0,1fr)}.grade{width:34px;height:34px;font-size:17px}}
+@media(max-width:600px){.scores{grid-template-columns:repeat(2,minmax(0,1fr))}.bh h3{font-size:18px}}
 </style>
 <div id="comboTitle"></div>
 <div id="out"></div>
 
 <footer>
-  数据：S19 版本 19.1。弈子与羁绊来自 op.gg；合奏 40 组来自 mobalytics；解锁条件、强度评级与核心弈子出装来自 seemeta 排位统计；前排标记来自 tactics.tools。羁绊译名按金铲铲（保镖/返场/重装/疾风/制作人）；装备合成按端游通用合成表，金铲铲个别装备可能不同。<br>
-  评分说明：前排 = 坦克/前排战士的费用×强度评级 + 保镖/重装等羁绊；后排 = 输出位同理 + 法师/制作人/花式射手等羁绊；综合 = 前排 40% + 后排 50% + 羁绊深度 10%。用于比较方案，不代表实战胜率。
+  数据：S19 版本 19.1。弈子与羁绊来自 op.gg；合奏 40 组来自 mobalytics；解锁条件、强度评级与核心弈子出装来自 seemeta 排位统计；基础属性与官方装备定位来自 tactics.tools 解包数据。羁绊译名按金铲铲（保镖/返场/重装/疾风/制作人）；装备合成按端游通用合成表，金铲铲个别装备可能不同。<br>
+  评分说明：单卡评分以费用为基准（1 费 30 → 5 费 82 → 7 费 95），用游戏基础属性在「同费用同类」内归一化（坦克看生命 × 双抗，物理输出看攻击 × 攻速，法系看施法频率，远程略加成），再乘 seemeta 强度评级；阵容按全员二星估算，前排 = 坦克 + 战士一半 + 保镖/重装等羁绊，后排 = 输出位 + 战士一半 + 法师/爵士乐等羁绊；功能装 = 破甲 / 减魔抗 / 重伤 / 减伤 四类覆盖度；综合 = 前排 35% + 后排 40% + 功能装 15% + 羁绊深度 10%。用于比较方案，不代表实战胜率。
 </footer>
 </div>
 <script>
@@ -435,8 +450,13 @@ collabs: [
     if ((a.counts["合奏"] || 0) < 3) s -= 20; // 大成至少 娑娜 + 两张合奏
     const es = new Set(units.map(u => u.e));
     for (const p of S.packages || []) if (p.every(e => es.has(e))) s += 15;
+    const SA = root.S19Analysis;
+    if (SA) { // 用单卡评分（属性归一化 × 强度评级）代替单纯费用
+      const tanks = units.filter(u => SA.roleOf(u) === "T").length;
+      if (tanks < 2) s -= 25; else if (tanks > 5) s -= 10;
+    }
     for (const u of units) {
-      s += u.c * 1.6;
+      s += SA ? SA.unitScore(u).score * 0.12 : u.c * 1.6;
       // 有没激活任何非独有羁绊的弈子，扣分
       const useful = u.t.some(t => S.traits[t] && tierOf(t, a.counts[t]) > 0);
       if (!useful && u.c < 7) s -= 6;
@@ -539,27 +559,15 @@ collabs: [
 
 </script>
 <script>
-// 强度、定位与装备数据
-// 强度评级：seemeta 19.1 排位统计（S+ ~ D）；定位：op.gg 技能伤害类型 + tactics.tools 前排标记
-// 出装：seemeta 各弈子页面胜率最高的三件套；娑娜按原帖“两件回蓝装”
+// 强度、定位与装备数据（S19 19.1）
+// stats：游戏数据（tactics.tools 解包，1 星基础属性）；itz：拳头官方装备定位
+// tiers：seemeta 排位强度评级；builds：seemeta 胜率最高出装（娑娜按原帖“回蓝装”，且她不能普攻，不给朔极之矛）
 window.S19META = {
-  // 定位：T=坦克 F=前排战士 B=近战输出 AP=法系后排 AD=物理后排 AS=刺客 SP=辅助
-  roles: {
-    "Baron Nashor":"T","Rakan":"SP","Smeech":"B","Sona":"AP",
-    "Akali TD":"AS","Akali KDA":"AS","Aphelios":"AD","Dr. Mundo":"T","Gwen":"AP","Janna":"SP","Lee Sin":"B",
-    "Miss Fortune":"AD","Mordekaiser":"T","Nidalee":"AP","Nunu & Willump":"T","Pyke":"AS","Rell":"T","Taliyah":"AP",
-    "Teemo":"AP","Twisted Fate":"AP","Vi":"B","Vladimir":"AP","Zeri":"AD",
-    "Ahri":"AP","Alistar":"T","Alune":"SP","Aurora":"AP","Garen":"F","Graves":"AD","Jhin":"AD","Jinx":"AD","Kayle":"AP",
-    "Leona":"T","Locke":"AS","Mel":"AP","Shyvana":"F","Thresh":"T","Vayne":"AD","Wukong":"F","Xayah":"AD","Yasuo":"AD",
-    "Yone":"B","Yorick":"T","Yuumi":"SP","Zac":"T",
-    "Amumu":"T","Bard":"SP","Braum":"T","Briar":"B","Draven":"AD","Ekko":"F","Evelynn":"AS","Galio":"T","K'Sante":"T",
-    "Kai'Sa":"AD","Malzahar":"AP","Senna":"AD","Swain":"F","Syndra":"AP","Tibbers":"T","Viego":"AS",
-    "Annie":"F","Ashe":"AD","Camille":"B","Ezreal":"AD","Gragas":"T","Illaoi":"T","Jax":"F","Karthus":"AP","Lucian":"AD",
-    "Lulu":"SP","Lux":"AP","Nasus":"T","Qiyana":"AS","Renata Glasc":"AP","Renekton":"F","Samira":"AD","Seraphine":"AP","Tristana":"AD",
-    "Elise":"F","Gnar":"B","Katarina":"AS","Kayn":"AS","Kennen":"T","Kobuko":"T","Lillia":"T","Neeko":"AP","Olaf":"T",
-    "Sett":"F","Taric":"T","Varus":"AD","Yunara":"AD","Ziggs":"AP","Zoe":"AP"
-  },
-  // seemeta 强度评级（7 费未上榜，按 S 计，史密奇页面为 S+）
+stats: {"Elise": {"hp": 700, "mana": 120, "im": 60, "ad": 50, "ar": 40, "mr": 40, "as": 0.6, "rg": 1, "itz": "magictank"}, "Gnar": {"hp": 500, "mana": 3, "im": 0, "ad": 40, "ar": 25, "mr": 25, "as": 0.7, "rg": 4, "itz": "hybridspecialist_ammo"}, "Katarina": {"hp": 650, "mana": 40, "im": 0, "ad": 30, "ar": 35, "mr": 35, "as": 0.75, "rg": 1, "itz": "magicfighter"}, "Kayn": {"hp": 650, "mana": 30, "im": 0, "ad": 42, "ar": 35, "mr": 35, "as": 0.75, "rg": 1, "itz": "attackfighter"}, "Kennen": {"hp": 700, "mana": 0, "im": 0, "ad": 45, "ar": 45, "mr": 45, "as": 0.65, "rg": 1, "itz": "magictank_manaless"}, "Kobuko": {"hp": 700, "mana": 90, "im": 40, "ad": 65, "ar": 40, "mr": 40, "as": 0.6, "rg": 1, "itz": "magictank"}, "Lillia": {"hp": 700, "mana": 100, "im": 40, "ad": 45, "ar": 40, "mr": 40, "as": 0.6, "rg": 1, "itz": "magictank"}, "Neeko": {"hp": 500, "mana": 40, "im": 0, "ad": 30, "ar": 25, "mr": 25, "as": 0.7, "rg": 4, "itz": "magiccaster"}, "Olaf": {"hp": 650, "mana": 0, "im": 0, "ad": 60, "ar": 40, "mr": 40, "as": 0.6, "rg": 1, "itz": "attacktank_manaless"}, "Sett": {"hp": 700, "mana": 90, "im": 30, "ad": 45, "ar": 30, "mr": 30, "as": 0.6, "rg": 1, "itz": "attacktank"}, "Taric": {"hp": 700, "mana": 90, "im": 30, "ad": 65, "ar": 40, "mr": 40, "as": 0.65, "rg": 1, "itz": "magictank"}, "Varus": {"hp": 500, "mana": 70, "im": 30, "ad": 35, "ar": 25, "mr": 25, "as": 0.7, "rg": 4, "itz": "attackcaster"}, "Yunara": {"hp": 500, "mana": 80, "im": 50, "ad": 50, "ar": 25, "mr": 25, "as": 0.7, "rg": 4, "itz": "attackmarksman"}, "Ziggs": {"hp": 500, "mana": 50, "im": 0, "ad": 10, "ar": 25, "mr": 25, "as": 0.7, "rg": 4, "itz": "magicmarksman"}, "Zoe": {"hp": 500, "mana": 90, "im": 15, "ad": 30, "ar": 25, "mr": 25, "as": 0.7, "rg": 4, "itz": "magiccaster"}, "Annie": {"hp": 900, "mana": 80, "im": 20, "ad": 50, "ar": 45, "mr": 45, "as": 0.6, "rg": 1, "itz": "magictank"}, "Ashe": {"hp": 550, "mana": 60, "im": 20, "ad": 50, "ar": 30, "mr": 30, "as": 0.75, "rg": 5, "itz": "attackmarksman"}, "Camille": {"hp": 750, "mana": 40, "im": 0, "ad": 45, "ar": 45, "mr": 45, "as": 0.8, "rg": 1, "itz": "attackfighter"}, "Ezreal": {"hp": 550, "mana": 35, "im": 0, "ad": 40, "ar": 30, "mr": 30, "as": 0.75, "rg": 4, "itz": "attackcaster"}, "Gragas": {"hp": 950, "mana": 80, "im": 30, "ad": 50, "ar": 45, "mr": 45, "as": 0.55, "rg": 1, "itz": "magictank"}, "Illaoi": {"hp": 950, "mana": 90, "im": 30, "ad": 50, "ar": 45, "mr": 45, "as": 0.65, "rg": 1, "itz": "magictank"}, "Jax": {"hp": 750, "mana": 30, "im": 0, "ad": 15, "ar": 50, "mr": 50, "as": 0.75, "rg": 1, "itz": "magicfighter"}, "Karthus": {"hp": 550, "mana": 50, "im": 10, "ad": 30, "ar": 30, "mr": 30, "as": 0.75, "rg": 4, "itz": "magiccaster"}, "Lucian": {"hp": 550, "mana": 20, "im": 0, "ad": 30, "ar": 30, "mr": 30, "as": 0.75, "rg": 4, "itz": "attackcaster"}, "Lulu": {"hp": 550, "mana": 40, "im": 0, "ad": 35, "ar": 30, "mr": 30, "as": 0.75, "rg": 4, "itz": "magiccaster"}, "Lux": {"hp": 550, "mana": 40, "im": 0, "ad": 30, "ar": 30, "mr": 30, "as": 0.75, "rg": 4, "itz": "magiccaster"}, "Nasus": {"hp": 950, "mana": 75, "im": 25, "ad": 50, "ar": 45, "mr": 45, "as": 0.6, "rg": 1, "itz": "magictank"}, "Qiyana": {"hp": 750, "mana": 40, "im": 0, "ad": 45, "ar": 40, "mr": 40, "as": 0.8, "rg": 1, "itz": "attackfighter"}, "Renata Glasc": {"hp": 550, "mana": 45, "im": 0, "ad": 30, "ar": 30, "mr": 30, "as": 0.75, "rg": 4, "itz": "magiccaster"}, "Renekton": {"hp": 950, "mana": 110, "im": 60, "ad": 50, "ar": 40, "mr": 40, "as": 0.65, "rg": 1, "itz": "attacktank"}, "Samira": {"hp": 550, "mana": 55, "im": 0, "ad": 42, "ar": 30, "mr": 30, "as": 0.75, "rg": 4, "itz": "attackcaster"}, "Seraphine": {"hp": 700, "mana": 50, "im": 0, "ad": 30, "ar": 30, "mr": 30, "as": 0.75, "rg": 4, "itz": "magiccaster"}, "Tristana": {"hp": 550, "mana": 55, "im": 0, "ad": 45, "ar": 30, "mr": 30, "as": 0.75, "rg": 4, "itz": "attackcaster"}, "Amumu": {"hp": 1200, "mana": 120, "im": 60, "ad": 50, "ar": 60, "mr": 60, "as": 0.65, "rg": 1, "itz": "magictank"}, "Bard": {"hp": 650, "mana": 80, "im": 20, "ad": 30, "ar": 35, "mr": 35, "as": 0.75, "rg": 4, "itz": "magicmarksman"}, "Braum": {"hp": 1100, "mana": 135, "im": 75, "ad": 55, "ar": 50, "mr": 50, "as": 0.6, "rg": 1, "itz": "magictank"}, "Briar": {"hp": 850, "mana": 30, "im": 0, "ad": 50, "ar": 45, "mr": 45, "as": 0.8, "rg": 1, "itz": "attackassassin"}, "Draven": {"hp": 650, "mana": 60, "im": 0, "ad": 45, "ar": 35, "mr": 35, "as": 0.75, "rg": 4, "itz": "attackcaster"}, "Ekko": {"hp": 1100, "mana": 120, "im": 30, "ad": 50, "ar": 50, "mr": 50, "as": 0.65, "rg": 1, "itz": "magictank"}, "Evelynn": {"hp": 850, "mana": 40, "im": 0, "ad": 30, "ar": 50, "mr": 50, "as": 0.8, "rg": 1, "itz": "magicfighter"}, "Galio": {"hp": 1100, "mana": 120, "im": 50, "ad": 50, "ar": 50, "mr": 50, "as": 0.65, "rg": 1, "itz": "magictank"}, "K'Sante": {"hp": 1100, "mana": 140, "im": 70, "ad": 50, "ar": 50, "mr": 50, "as": 0.65, "rg": 1, "itz": "attacktank"}, "Kai'Sa": {"hp": 650, "mana": 30, "im": 0, "ad": 30, "ar": 35, "mr": 35, "as": 0.75, "rg": 5, "itz": "attackmarksman"}, "Malzahar": {"hp": 800, "mana": 55, "im": 0, "ad": 35, "ar": 35, "mr": 35, "as": 0.8, "rg": 4, "itz": "magiccaster"}, "Senna": {"hp": 650, "mana": 20, "im": 0, "ad": 55, "ar": 35, "mr": 35, "as": 0.75, "rg": 4, "itz": "attackcaster"}, "Swain": {"hp": 1100, "mana": 120, "im": 70, "ad": 40, "ar": 50, "mr": 50, "as": 0.6, "rg": 1, "itz": "magictank"}, "Syndra": {"hp": 650, "mana": 30, "im": 0, "ad": 30, "ar": 35, "mr": 35, "as": 0.75, "rg": 4, "itz": "magiccaster"}, "Tibbers": {"hp": 0, "mana": 100, "im": 40, "ad": 50, "ar": 50, "mr": 50, "as": 0.65, "rg": 1, "itz": "attacktank"}, "Viego": {"hp": 850, "mana": 40, "im": 0, "ad": 55, "ar": 55, "mr": 55, "as": 0.8, "rg": 1, "itz": "attackfighter"}, "Ahri": {"hp": 850, "mana": 30, "im": 0, "ad": 30, "ar": 40, "mr": 40, "as": 0.8, "rg": 4, "itz": "magiccaster"}, "Alistar": {"hp": 1400, "mana": 155, "im": 70, "ad": 60, "ar": 60, "mr": 60, "as": 0.65, "rg": 1, "itz": "magictank"}, "Alune": {"hp": 800, "mana": 65, "im": 20, "ad": 30, "ar": 40, "mr": 40, "as": 0.75, "rg": 4, "itz": "magiccaster"}, "Aurora": {"hp": 850, "mana": 60, "im": 0, "ad": 35, "ar": 40, "mr": 40, "as": 0.75, "rg": 4, "itz": "magiccaster"}, "Garen": {"hp": 1300, "mana": 100, "im": 30, "ad": 60, "ar": 70, "mr": 70, "as": 0.65, "rg": 1, "itz": "attacktank"}, "Graves": {"hp": 1100, "mana": 30, "im": 0, "ad": 85, "ar": 60, "mr": 60, "as": 0.6, "rg": 2, "itz": "attackfighter"}, "Jhin": {"hp": 804, "mana": 4, "im": 4, "ad": 30, "ar": 44, "mr": 44, "as": 0.84, "rg": 5, "itz": "attackspecialist_ammo"}, "Jinx": {"hp": 850, "mana": 90, "im": 30, "ad": 55, "ar": 40, "mr": 40, "as": 0.8, "rg": 4, "itz": "attackmarksman"}, "Kayle": {"hp": 850, "mana": 50, "im": 0, "ad": 10, "ar": 40, "mr": 40, "as": 0.8, "rg": 4, "itz": "magicmarksman"}, "Leona": {"hp": 1300, "mana": 115, "im": 60, "ad": 60, "ar": 60, "mr": 60, "as": 0.65, "rg": 1, "itz": "magictank"}, "Locke": {"hp": 0, "mana": 25, "im": 0, "ad": 10, "ar": 65, "mr": 65, "as": 0.9, "rg": 1, "itz": "magicassassin"}, "Mel": {"hp": 850, "mana": 40, "im": 0, "ad": 30, "ar": 40, "mr": 40, "as": 0.8, "rg": 4, "itz": "magiccaster"}, "Shyvana": {"hp": 0, "mana": 100, "im": 40, "ad": 55, "ar": 60, "mr": 60, "as": 0.65, "rg": 1, "itz": "magictank"}, "Thresh": {"hp": 1200, "mana": 100, "im": 40, "ad": 50, "ar": 60, "mr": 60, "as": 0.6, "rg": 1, "itz": "magictank"}, "Vayne": {"hp": 850, "mana": 50, "im": 0, "ad": 62, "ar": 40, "mr": 40, "as": 0.8, "rg": 5, "itz": "attackmarksman"}, "Wukong": {"hp": 1350, "mana": 100, "im": 40, "ad": 60, "ar": 65, "mr": 65, "as": 0.65, "rg": 1, "itz": "attacktank"}, "Xayah": {"hp": 850, "mana": 60, "im": 0, "ad": 55, "ar": 40, "mr": 40, "as": 0.8, "rg": 4, "itz": "attackcaster"}, "Yasuo": {"hp": 1100, "mana": 30, "im": 0, "ad": 60, "ar": 65, "mr": 65, "as": 0.85, "rg": 1, "itz": "attackfighter"}, "Yone": {"hp": 1150, "mana": 50, "im": 0, "ad": 58, "ar": 70, "mr": 70, "as": 0.85, "rg": 1, "itz": "attackfighter"}, "Yorick": {"hp": 1300, "mana": 100, "im": 50, "ad": 65, "ar": 60, "mr": 60, "as": 0.6, "rg": 1, "itz": "magictank"}, "Yuumi": {"hp": 850, "mana": 20, "im": 0, "ad": 30, "ar": 40, "mr": 40, "as": 0.8, "rg": 4, "itz": "magiccaster"}, "Zac": {"hp": 1300, "mana": 110, "im": 60, "ad": 65, "ar": 60, "mr": 60, "as": 0.6, "rg": 1, "itz": "magictank"}, "Akali KDA": {"hp": 1200, "mana": 45, "im": 0, "ad": 60, "ar": 60, "mr": 60, "as": 0.85, "rg": 1, "itz": "attackassassin"}, "Akali TD": {"hp": 1200, "mana": 50, "im": 0, "ad": 50, "ar": 65, "mr": 65, "as": 0.9, "rg": 1, "itz": "magicfighter"}, "Aphelios": {"hp": 900, "mana": 180, "im": 40, "ad": 60, "ar": 45, "mr": 45, "as": 0.8, "rg": 5, "itz": "attackmarksman"}, "Baron Nashor": {"hp": 2500, "mana": 120, "im": 80, "ad": 140, "ar": 80, "mr": 80, "as": 0.55, "rg": 2, "itz": "attackfighter"}, "Dr. Mundo": {"hp": 1300, "mana": 80, "im": 20, "ad": 80, "ar": 60, "mr": 60, "as": 0.6, "rg": 1, "itz": "magictank"}, "Gwen": {"hp": 1200, "mana": 100, "im": 0, "ad": 10, "ar": 60, "mr": 60, "as": 0.8, "rg": 2, "itz": "magicfighter"}, "Janna": {"hp": 900, "mana": 45, "im": 0, "ad": 35, "ar": 45, "mr": 45, "as": 0.85, "rg": 4, "itz": "magiccaster"}, "Lee Sin": {"hp": 1200, "mana": 50, "im": 0, "ad": 60, "ar": 70, "mr": 70, "as": 0.85, "rg": 1, "itz": "attackfighter"}, "Miss Fortune": {"hp": 900, "mana": 50, "im": 0, "ad": 80, "ar": 45, "mr": 45, "as": 0.8, "rg": 4, "itz": "attackcaster"}, "Mordekaiser": {"hp": 1200, "mana": 60, "im": 0, "ad": 75, "ar": 65, "mr": 65, "as": 0.5, "rg": 1, "itz": "magicfighter"}, "Nidalee": {"hp": 1200, "mana": 45, "im": 20, "ad": 50, "ar": 65, "mr": 65, "as": 0.8, "rg": 6, "itz": "magicfighter"}, "Nunu & Willump": {"hp": 1200, "mana": 75, "im": 20, "ad": 15, "ar": 60, "mr": 60, "as": 0.5, "rg": 1, "itz": "magicspecialist"}, "Pyke": {"hp": 1200, "mana": 30, "im": 0, "ad": 70, "ar": 65, "mr": 65, "as": 0.85, "rg": 1, "itz": "attackfighter"}, "Rakan": {"hp": 1450, "mana": 55, "im": 0, "ad": 65, "ar": 80, "mr": 80, "as": 0.9, "rg": 2, "itz": "magicassassin"}, "Rell": {"hp": 1400, "mana": 100, "im": 40, "ad": 50, "ar": 65, "mr": 65, "as": 0.7, "rg": 1, "itz": "magictank"}, "Smeech": {"hp": 1300, "mana": 4, "im": 0, "ad": 70, "ar": 65, "mr": 65, "as": 0.9, "rg": 1, "itz": "attackspecialist_time"}, "Sona": {"hp": 0, "mana": 220, "im": 0, "ad": 0, "ar": 50, "mr": 50, "as": 0.8, "rg": 10, "itz": "magicspecialist"}, "Taliyah": {"hp": 950, "mana": 40, "im": 0, "ad": 30, "ar": 50, "mr": 50, "as": 0.8, "rg": 4, "itz": "magiccaster"}, "Teemo": {"hp": 900, "mana": 100, "im": 0, "ad": 55, "ar": 45, "mr": 45, "as": 0.8, "rg": 4, "itz": "magiccaster"}, "Twisted Fate": {"hp": 900, "mana": 50, "im": 0, "ad": 30, "ar": 45, "mr": 45, "as": 0.8, "rg": 4, "itz": "magicmarksman"}, "Vi": {"hp": 1200, "mana": 50, "im": 0, "ad": 80, "ar": 65, "mr": 65, "as": 0.9, "rg": 1, "itz": "attackfighter"}, "Vladimir": {"hp": 1150, "mana": 40, "im": 0, "ad": 40, "ar": 60, "mr": 60, "as": 0.75, "rg": 2, "itz": "magicfighter"}, "Zeri": {"hp": 900, "mana": 150, "im": 0, "ad": 60, "ar": 45, "mr": 45, "as": 0.8, "rg": 4, "itz": "attackcaster"}},
+pools: {"attackassassin": ["无尽之刃", "正义之手", "巨人杀手", "夜之锋刃", "斯特拉克的挑战护手", "最后的轻语", "强袭者的链枷", "饮血剑"], "magicassassin": ["正义之手", "珠光护手", "离子火花", "夜之锋刃", "海克斯科技枪刃", "巨人杀手", "灭世者的死亡之帽", "饮血剑"], "attackcaster": ["蓝霸符", "朔极之矛", "无尽之刃", "死亡之刃", "正义之手", "红霸符", "巨人杀手", "强袭者的链枷"], "magiccaster": ["蓝霸符", "适应性头盔", "珠光护手", "海克斯科技枪刃", "莫雷洛秘典", "灭世者的死亡之帽", "虚空之杖", "纳什之牙"], "attackfighter": ["饮血剑", "斯特拉克的挑战护手", "泰坦的坚决", "水银", "巨人杀手", "正义之手", "夜之锋刃", "最后的轻语"], "magicfighter": ["正义之手", "珠光护手", "离子火花", "夜之锋刃", "巨人杀手", "泰坦的坚决", "灭世者的死亡之帽", "饮血剑"], "attackmarksman": ["鬼索的狂暴之刃", "海妖之怒", "死亡之刃", "最后的轻语", "巨人杀手", "无尽之刃", "强袭者的链枷", "红霸符"], "magicmarksman": ["鬼索的狂暴之刃", "红霸符", "虚空之杖", "大天使之杖", "灭世者的死亡之帽", "海克斯科技枪刃", "珠光护手", "巨人杀手"], "attackspecialist": ["鬼索的狂暴之刃", "巨人杀手", "红霸符", "强袭者的链枷", "海克斯科技枪刃", "最后的轻语", "无尽之刃", "死亡之刃"], "hybridspecialist_ammo": ["鬼索的狂暴之刃", "巨人杀手", "红霸符", "强袭者的链枷", "海克斯科技枪刃", "正义之手", "无尽之刃", "朔极之矛"], "attackspecialist_ammo": ["死亡之刃", "无尽之刃", "最后的轻语", "巨人杀手", "正义之手", "强袭者的链枷", "鬼索的狂暴之刃", "红霸符"], "attacktank_manaless": ["狂徒铠甲", "石像鬼石板甲", "振奋盔甲", "薄暮法袍", "巨龙之爪", "棘刺背心", "日炎斗篷", "坚定之心"], "magictank_manaless": ["狂徒铠甲", "石像鬼石板甲", "振奋盔甲", "薄暮法袍", "巨龙之爪", "棘刺背心", "日炎斗篷", "坚定之心"], "attacktank": ["狂徒铠甲", "石像鬼石板甲", "振奋盔甲", "薄暮法袍", "巨龙之爪", "棘刺背心", "日炎斗篷", "圣盾使的誓约"], "magictank": ["狂徒铠甲", "石像鬼石板甲", "振奋盔甲", "离子火花", "巨龙之爪", "棘刺背心", "日炎斗篷", "圣盾使的誓约"]},
+items: {"死亡之刃": ["大剑", "大剑"], "巨人杀手": ["反曲弓", "大剑"], "海克斯科技枪刃": ["大剑", "无用大棒"], "朔极之矛": ["大剑", "女神泪"], "夜之锋刃": ["大剑", "锁子甲"], "饮血剑": ["大剑", "负极斗篷"], "斯特拉克的挑战护手": ["大剑", "巨人腰带"], "无尽之刃": ["大剑", "拳套"], "红霸符": ["反曲弓", "反曲弓"], "鬼索的狂暴之刃": ["反曲弓", "无用大棒"], "虚空之杖": ["反曲弓", "女神泪"], "泰坦的坚决": ["反曲弓", "锁子甲"], "海妖之怒": ["反曲弓", "负极斗篷"], "纳什之牙": ["反曲弓", "巨人腰带"], "最后的轻语": ["反曲弓", "拳套"], "灭世者的死亡之帽": ["无用大棒", "无用大棒"], "大天使之杖": ["无用大棒", "女神泪"], "冕卫": ["无用大棒", "锁子甲"], "离子火花": ["无用大棒", "负极斗篷"], "莫雷洛秘典": ["无用大棒", "巨人腰带"], "珠光护手": ["无用大棒", "拳套"], "蓝霸符": ["女神泪", "女神泪"], "圣盾使的誓约": ["锁子甲", "女神泪"], "适应性头盔": ["女神泪", "负极斗篷"], "振奋盔甲": ["巨人腰带", "女神泪"], "正义之手": ["女神泪", "拳套"], "棘刺背心": ["锁子甲", "锁子甲"], "石像鬼石板甲": ["锁子甲", "负极斗篷"], "日炎斗篷": ["锁子甲", "巨人腰带"], "坚定之心": ["锁子甲", "拳套"], "巨龙之爪": ["负极斗篷", "负极斗篷"], "薄暮法袍": ["负极斗篷", "巨人腰带"], "水银": ["负极斗篷", "拳套"], "狂徒铠甲": ["巨人腰带", "巨人腰带"], "强袭者的链枷": ["巨人腰带", "拳套"], "窃贼手套": ["拳套", "拳套"]},
+func: {"破甲": ["最后的轻语", "薄暮法袍"], "减魔抗": ["离子火花", "薄暮法袍", "虚空之杖"], "重伤": ["莫雷洛秘典", "红霸符", "日炎斗篷"], "减伤": ["石像鬼石板甲", "坚定之心", "棘刺背心", "巨龙之爪"]},
+builds: {"Smeech": ["夜之锋刃", "饮血剑", "斯特拉克的挑战护手"], "Sona": ["蓝霸符", "适应性头盔", "珠光护手"], "Nidalee": ["强袭者的链枷", "珠光护手", "朔极之矛"], "Mel": ["虚空之杖", "红霸符", "朔极之矛"], "Vladimir": ["蓝霸符", "莫雷洛秘典", "大天使之杖"], "Garen": ["斯特拉克的挑战护手", "斯特拉克的挑战护手", "石像鬼石板甲"], "Rell": ["狂徒铠甲", "石像鬼石板甲", "石像鬼石板甲"], "Zeri": ["朔极之矛", "朔极之矛", "无尽之刃"], "Ahri": ["珠光护手", "灭世者的死亡之帽", "朔极之矛"], "Alune": ["珠光护手", "莫雷洛秘典", "朔极之矛"], "Jhin": ["死亡之刃", "无尽之刃", "最后的轻语"], "Thresh": ["冕卫", "石像鬼石板甲", "振奋盔甲"], "Ziggs": ["鬼索的狂暴之刃", "珠光护手", "强袭者的链枷"], "Teemo": ["珠光护手", "朔极之矛", "强袭者的链枷"], "Nunu & Willump": ["狂徒铠甲", "石像鬼石板甲", "巨龙之爪"], "Gnar": ["鬼索的狂暴之刃", "巨人杀手", "红霸符"]},
   tiers: {
     "Smeech":"S+","Sona":"S","Rakan":"S","Baron Nashor":"S",
     "Nidalee":"S+","Garen":"S","Rell":"S","Nunu & Willump":"S","Twisted Fate":"S","Akali KDA":"S","Teemo":"S","Taliyah":"S","Lee Sin":"S","Akali TD":"S",
@@ -572,131 +580,192 @@ window.S19META = {
     "Kai'Sa":"D","Elise":"D","Kayn":"D","Sett":"D","Ezreal":"D","Samira":"D","Zoe":"D","Renata Glasc":"D","Xayah":"D","Kennen":"D","Qiyana":"D",
     "Senna":"D","Yunara":"D","Katarina":"D"
   },
-  // 成装 = [散件, 散件]（端游通用合成表，金铲铲个别装备可能不同）
-  items: {
-    "无尽之刃":["大剑","拳套"],"死亡之刃":["大剑","大剑"],"巨人杀手":["大剑","反曲弓"],"夜之锋刃":["大剑","锁子甲"],
-    "饮血剑":["大剑","负极斗篷"],"斯特拉克的挑战护手":["大剑","巨人腰带"],"朔极之矛":["大剑","女神泪"],"海克斯科技枪刃":["大剑","无用大棒"],
-    "鬼索的狂暴之刃":["反曲弓","无用大棒"],"最后的轻语":["反曲弓","拳套"],"红霸符":["反曲弓","反曲弓"],"泰坦的坚决":["反曲弓","锁子甲"],
-    "虚空之杖":["反曲弓","女神泪"],"纳什之牙":["反曲弓","巨人腰带"],
-    "珠光护手":["无用大棒","拳套"],"灭世者的死亡之帽":["无用大棒","无用大棒"],"冕卫":["无用大棒","锁子甲"],"离子火花":["无用大棒","负极斗篷"],
-    "莫雷洛秘典":["无用大棒","巨人腰带"],"大天使之杖":["无用大棒","女神泪"],
-    "正义之手":["拳套","女神泪"],"坚定之心":["拳套","锁子甲"],"水银":["拳套","负极斗篷"],"打击者连枷":["拳套","巨人腰带"],"窃贼手套":["拳套","拳套"],
-    "棘刺背心":["锁子甲","锁子甲"],"石像鬼石板甲":["锁子甲","负极斗篷"],"日炎斗篷":["锁子甲","巨人腰带"],"圣盾使的誓约":["锁子甲","女神泪"],
-    "龙牙":["负极斗篷","负极斗篷"],"适应性头盔":["负极斗篷","女神泪"],"振奋盔甲":["负极斗篷","巨人腰带"],
-    "狂徒铠甲":["巨人腰带","巨人腰带"],"救赎":["巨人腰带","女神泪"],"蓝霸符":["女神泪","女神泪"]
-  },
-  // 实战数据出装（seemeta 19.1 胜率最高的组合），未列出的按定位模板
-  builds: {
-    "Smeech":["夜之锋刃","饮血剑","斯特拉克的挑战护手"],
-    "Sona":["蓝霸符","朔极之矛","珠光护手"],
-    "Nidalee":["打击者连枷","珠光护手","朔极之矛"],
-    "Mel":["虚空之杖","红霸符","朔极之矛"],
-    "Vladimir":["蓝霸符","莫雷洛秘典","大天使之杖"],
-    "Garen":["斯特拉克的挑战护手","斯特拉克的挑战护手","石像鬼石板甲"],
-    "Rell":["狂徒铠甲","石像鬼石板甲","石像鬼石板甲"],
-    "Zeri":["朔极之矛","朔极之矛","无尽之刃"],
-    "Ahri":["珠光护手","灭世者的死亡之帽","朔极之矛"],
-    "Alune":["珠光护手","莫雷洛秘典","朔极之矛"],
-    "Jhin":["死亡之刃","无尽之刃","最后的轻语"],
-    "Thresh":["冕卫","石像鬼石板甲","振奋盔甲"],
-    "Ziggs":["鬼索的狂暴之刃","珠光护手","打击者连枷"],
-    "Teemo":["珠光护手","朔极之矛","打击者连枷"]
-  },
-  templates: {
-    T:["狂徒铠甲","石像鬼石板甲","龙牙"],
-    F:["斯特拉克的挑战护手","石像鬼石板甲","振奋盔甲"],
-    B:["饮血剑","斯特拉克的挑战护手","泰坦的坚决"],
-    AP:["朔极之矛","珠光护手","灭世者的死亡之帽"],
-    AD:["无尽之刃","鬼索的狂暴之刃","最后的轻语"],
-    AS:["夜之锋刃","无尽之刃","饮血剑"],
-    SP:["救赎","圣盾使的誓约","适应性头盔"]
-  },
-  roleName: { T:"坦克", F:"前排战士", B:"近战输出", AP:"法系输出", AD:"物理输出", AS:"刺客", SP:"辅助" }
+  roleName: { T:"坦克", F:"战士", AS:"刺客", AP:"法系输出", AD:"物理输出" }
 };
 
 </script>
 <script>
-// 阵容强度分析：前排 / 后排 / 综合评分 + 装备推荐与合装优先级
+// 阵容强度分析
+// 1) 单卡评分：以费用为基准，按真实基础属性在「同费用 + 同类（坦克 / 输出）」内归一化，再乘 seemeta 强度评级
+// 2) 阵容评分：前排 / 后排（单卡评分 + 羁绊加成，按全员二星估算）+ 功能装均衡 + 羁绊深度
+// 3) 出装：主C / 副C / 主坦 / 副坦 / 功能位，保证 破甲 / 减魔抗 / 重伤 / 减伤 四类功能装覆盖
 (function (root) {
   const M = root.S19META, S = root.S19;
-  const FRONT = new Set(["T", "F"]);
-  const COST_BASE = { 1: 1, 2: 1.6, 3: 2.4, 4: 3.4, 5: 4.6, 7: 6.5 };
-  const TIER_MULT = { "S+": 1.25, S: 1.15, A: 1.05, B: 1, C: 0.92, D: 0.85 };
-  const TIER_STEP = ["D", "C", "B", "A", "S", "S+"];
-  // 偏前排 / 偏输出的羁绊加成（每档）
-  const FRONT_TRAITS = { "保镖": 1.6, "重装": 1.4, "心之钢": 0.6, "主唱": 0.8, "经纪人": 0.6, "合奏": 0.8 };
-  const BACK_TRAITS = { "法师": 1.6, "制作人": 1.2, "花式射手": 1.3, "疾风": 1.1, "爵士乐": 1, "舞者": 1, "R&B": 1.2, "K/DA": 0.7, "天才": 0.8, "编舞师": 0.8, "返场": 0.6, "合奏": 0.8 };
+  const COST_BASE = { 1: 30, 2: 42, 3: 55, 4: 68, 5: 82, 7: 95 };
+  const TIER_MULT = { "S+": 1.12, S: 1.06, A: 1, B: 0.95, C: 0.9, D: 0.85 };
+  const FRONT_TRAITS = { "保镖": 1.6, "重装": 1.4, "心之钢": 0.6, "主唱": 0.9, "经纪人": 0.6, "海之歌": 0.6 };
+  const BACK_TRAITS = { "法师": 1.6, "制作人": 1.2, "花式射手": 1.3, "疾风": 1.1, "爵士乐": 1.1, "舞者": 1.1, "R&B": 1.2, "K/DA": 0.8, "天才": 0.8, "编舞师": 0.8, "返场": 0.6, "合奏": 1, "离子火花": 0.6, "真实伤害": 0.8 };
+  const FN_TIP = {
+    "破甲": "物理输出打坦克更快，同类效果有一件即可。",
+    "减魔抗": "核心装备有了再补功能装，同类效果选一件即可。",
+    "重伤": "克制回血阵容（吸血鬼、蒙多等），全队有一件即可。",
+    "减伤": "交给站前排的主坦，抗住集火。",
+  };
 
-  const roleOf = u => M.roles[u.e] || "B";
+  // ---------- 定位 ----------
+  function roleOf(u) {
+    const s = M.stats[u.e] || {}; const z = s.itz || "";
+    if (u.e === "Sona") return "AP";
+    if (u.e === "Smeech") return "F";
+    if (u.e === "Nunu & Willump" || z.includes("tank")) return "T";
+    const magic = z.startsWith("magic");
+    if ((z.includes("fighter") || z.includes("assassin")) && (s.rg || 1) <= 2) return z.includes("assassin") ? "AS" : "F";
+    return magic ? "AP" : "AD";
+  }
+  const isMagic = u => u.e === "Sona" || (u.e !== "Smeech" && (M.stats[u.e]?.itz || "").startsWith("magic"));
   const tierOf = u => M.tiers[u.e] || "B";
-  const power = u => (COST_BASE[u.c] || 1) * (TIER_MULT[tierOf(u)] || 1);
-  const grade = s => s >= 85 ? "S" : s >= 72 ? "A" : s >= 58 ? "B" : s >= 45 ? "C" : "D";
 
-  function evaluate(units, traitAnalysis) {
-    const front = units.filter(u => FRONT.has(roleOf(u)));
-    const back = units.filter(u => !FRONT.has(roleOf(u)));
-    const tiers = Object.fromEntries(traitAnalysis.list.filter(x => x.tier > 0 && !x.unique).map(x => [x.t, x.tier]));
-
-    let fRaw = front.reduce((s, u) => s + power(u), 0);
-    let bRaw = back.reduce((s, u) => s + power(u) * (roleOf(u) === "SP" ? 0.6 : 1), 0);
-    for (const [t, k] of Object.entries(tiers)) {
-      if (FRONT_TRAITS[t]) fRaw += FRONT_TRAITS[t] * k;
-      if (BACK_TRAITS[t]) bRaw += BACK_TRAITS[t] * k;
+  // ---------- 单卡评分（同费用同类归一化） ----------
+  const tankiness = s => s.hp * (1 + (s.ar + s.mr) / 200);
+  const damage = (u, s) => {
+    const range = s.rg >= 4 ? 1.1 : 1;
+    if (!isMagic(u)) return s.ad * s.as * range;
+    return s.as / Math.max(s.mana - s.im, 10) * 1000 * range; // 法系：施法频率
+  };
+  const NORM = (() => {
+    const groups = {};
+    for (const c of S.champions) {
+      const s = M.stats[c.e]; if (!s) continue;
+      const r = roleOf(c);
+      const add = (k, v) => { if (v > 0) (groups[k] = groups[k] || []).push(v); };
+      if (r === "T" || r === "F") add(c.c + ":tank", tankiness(s));
+      if (r !== "T") add(c.c + ":dmg:" + (isMagic(c) ? "m" : "a"), damage(c, s));
     }
-    const n = Math.max(units.length, 1);
-    // 以 10 人口满配为基准归一化
-    let frontScore = Math.min(100, fRaw / (24 * n / 10) * 100);
-    let backScore = Math.min(100, bRaw / (42 * n / 10) * 100);
+    const mean = {}; for (const [k, a] of Object.entries(groups)) mean[k] = a.reduce((x, y) => x + y, 0) / a.length;
+    return mean;
+  })();
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const scoreCache = {};
+  function unitScore(u) {
+    if (scoreCache[u.e]) return scoreCache[u.e];
+    const s = M.stats[u.e], r = roleOf(u);
+    let norm = 1;
+    if (s && u.e !== "Sona") {
+      const t = s.hp > 0 && NORM[u.c + ":tank"] ? clamp(tankiness(s) / NORM[u.c + ":tank"], 0.75, 1.25) : 1;
+      const dk = u.c + ":dmg:" + (isMagic(u) ? "m" : "a");
+      const d = NORM[dk] ? clamp(damage(u, s) / NORM[dk], 0.75, 1.25) : 1;
+      norm = r === "T" ? t : r === "F" ? (t + d) / 2 : d;
+    }
+    const v = Math.min(100, Math.round((COST_BASE[u.c] || 30) * (0.7 + 0.3 * norm) * (TIER_MULT[tierOf(u)] || 1)));
+    return (scoreCache[u.e] = { score: v, norm, role: r });
+  }
 
-    const warnings = [];
-    if (front.length < 3) { frontScore *= 0.8; warnings.push(`前排只有 ${front.length} 个，容易被切后排，建议至少 3 个`); }
-    if (front.length > 6) { backScore *= 0.85; warnings.push(`前排 ${front.length} 个偏多，输出可能不够`); }
-    // 七费双核（琴女法系 + 史密奇物理）是设计好的，不算混搭
-    const dmg = back.filter(u => u.c < 7);
-    const ap = dmg.filter(u => roleOf(u) === "AP").length;
-    const ad = dmg.filter(u => ["AD", "AS", "B"].includes(roleOf(u))).length;
-    if (ap >= 2 && ad >= 2) warnings.push(`法系 ${ap} 个、物理 ${ad} 个混搭，输出装分散，优先给 2 个主 C 做满`);
+  // ---------- 出装 ----------
+  const poolOf = u => {
+    const base = M.pools[(M.stats[u.e] || {}).itz] || [];
+    if (M.builds[u.e]) return M.builds[u.e].concat(base);
+    if (base.length) return base;
+    const r = roleOf(u);
+    return M.pools[r === "T" ? "magictank" : r === "AP" ? "magiccaster" : r === "AD" ? "attackmarksman" : "attackfighter"];
+  };
+  const fnOf = it => Object.keys(M.func).filter(f => M.func[f].includes(it));
 
-    const depth = traitAnalysis.list.filter(x => x.tier > 0 && !x.unique).reduce((s, x) => s + x.tier, 0);
-    const overall = Math.min(100, frontScore * 0.4 + backScore * 0.5 + Math.min(depth, 15) / 15 * 10);
+  function planItems(units) {
+    const by = arr => arr.slice().sort((a, b) => unitScore(b).score - unitScore(a).score);
+    const tanks = by(units.filter(u => roleOf(u) === "T"));
+    const fighters = by(units.filter(u => roleOf(u) === "F"));
+    const carries = by(units.filter(u => ["AP", "AD", "AS"].includes(roleOf(u))));
+    const has = e => units.find(u => u.e === e);
+    const mainC = has("Sona") || carries[0] || fighters[0];
+    const subC = (has("Sona") && has("Smeech")) || by(carries.concat(fighters)).find(u => u !== mainC);
+    const front = tanks.length ? tanks : fighters.filter(u => u !== subC);
+    const [mainT, subT, utilT] = [front[0], front[1], front[2] || null];
+    const plan = [], used = new Set();
+    const mk = (label, u, kind) => {
+      if (!u || used.has(u.e)) return;
+      used.add(u.e);
+      const pool = poolOf(u).filter((x, i, a) => a.indexOf(x) === i);
+      let items = pool.slice(0, 3);
+      if (kind === "subT") { // 副坦尽量不和主坦撞装
+        const taken = new Set(plan.filter(p => p.kind === "mainT").flatMap(p => p.items));
+        const fresh = pool.filter(x => !taken.has(x));
+        if (fresh.length >= 3) items = fresh.slice(0, 3);
+      }
+      plan.push({ label, kind, unit: u, items, alts: pool.filter(x => !items.includes(x)).slice(0, 2), fixes: {} });
+    };
+    mk("主 C", mainC, "mainC"); mk("副 C", subC, "subC"); mk("主坦", mainT, "mainT"); mk("副坦", subT, "subT");
 
-    // 主 C / 副 C / 主坦
-    const byPower = arr => arr.slice().sort((a, b) => power(b) - power(a));
-    const carries = byPower(back.filter(u => roleOf(u) !== "SP"));
-    const tanks = byPower(front);
-    const has = e => units.some(u => u.e === e);
-    let mainC = carries[0], subC = carries[1];
-    if (has("Sona") && has("Smeech")) { mainC = units.find(u => u.e === "Sona"); subC = units.find(u => u.e === "Smeech"); }
-    const picks = [];
-    if (mainC) picks.push(["主 C", mainC]);
-    if (subC) picks.push(["副 C", subC]);
-    if (tanks[0]) picks.push(["主坦", tanks[0]]);
-    if (tanks[1]) picks.push(["副坦", tanks[1]]);
+    // 功能装均衡：缺哪类补哪类
+    const covered = () => new Set(plan.flatMap(p => p.items.flatMap(fnOf)));
+    const P = k => plan.find(p => p.kind === k);
+    const put = (p, item, fn) => {
+      if (!p || p.items.includes(item)) return false;
+      const slot = p.kind === "util" ? p.items.length : 2;
+      if (p.items[slot]) p.alts = [p.items[slot], ...p.alts].filter((x, i, a) => x !== item && a.indexOf(x) === i).slice(0, 2);
+      p.items[slot] = item; p.fixes[item] = fn; return true;
+    };
+    let util = null;
+    const utilPlan = () => {
+      if (util) return util;
+      if (utilT && !used.has(utilT.e)) { used.add(utilT.e); util = { label: "功能位", kind: "util", unit: utilT, items: [], alts: [], fixes: {} }; plan.push(util); return util; }
+      return P("subT") || P("mainT");
+    };
+    if (!covered().has("减伤") && P("mainT")) put(P("mainT"), "石像鬼石板甲", "减伤");
+    if (!covered().has("破甲")) {
+      const ad = plan.find(p => ["mainC", "subC"].includes(p.kind) && !isMagic(p.unit) && p.unit.e !== "Smeech");
+      if (ad) put(ad, "最后的轻语", "破甲"); else put(utilPlan(), "薄暮法袍", "破甲");
+    }
+    if (!covered().has("减魔抗")) {
+      const h = utilPlan();
+      if (h) put(h, isMagic(h.unit) ? "离子火花" : "薄暮法袍", "减魔抗");
+    }
+    if (!covered().has("重伤")) put(utilPlan(), "日炎斗篷", "重伤");
 
-    const itemsPlan = picks.map(([label, u]) => {
-      const fixed = M.builds[u.e];
-      return { label, unit: u, role: roleOf(u), items: fixed || M.templates[roleOf(u)], source: fixed ? "实战数据" : "定位模板" };
-    });
+    const cov = covered();
+    const funcs = Object.keys(M.func).map(f => ({ f, ok: cov.has(f), by: plan.flatMap(p => p.items.filter(it => fnOf(it).includes(f)).map(it => `${it}（${p.unit.n}）`)) }));
 
-    // 合装优先级：主 C 第一件 > 主坦第一件 > 副 C 第一件 > 其余；窃贼手套（偷偷）有两个拳套就合
+    // 合装顺序
     const order = [];
-    const pushItem = (plan, idx) => plan && plan.items[idx] && order.push({ item: plan.items[idx], who: plan.unit.n, label: plan.label });
-    const [pC, pS, pT, pT2] = [itemsPlan.find(p => p.label === "主 C"), itemsPlan.find(p => p.label === "副 C"), itemsPlan.find(p => p.label === "主坦"), itemsPlan.find(p => p.label === "副坦")];
-    pushItem(pC, 0); pushItem(pT, 0); pushItem(pS, 0); pushItem(pC, 1); pushItem(pS, 1); pushItem(pT, 1);
-    pushItem(pC, 2); pushItem(pS, 2); pushItem(pT, 2); pushItem(pT2, 0);
-
+    const add = (p, item, tag, why) => { if (p && item && !order.some(o => o.item === item && o.who === p.unit.n)) order.push({ item, who: p.unit.n, tag, why, comps: M.items[item] || [] }); };
+    const mc = P("mainC"), sc = P("subC"), mt = P("mainT"), st = P("subT");
+    if (mc) add(mc, mc.items[0], "优先做", mc.unit.e === "Sona" ? "两滴眼泪先合蓝霸符。只有眼泪和斗篷时可先做适应性头盔。" : "主 C 第一件决定能否成型，散件先往这里凑。");
+    if (mt) add(mt, mt.items.find(it => fnOf(it).includes("减伤")) || mt.items[0], "承伤", FN_TIP["减伤"]);
+    if (sc) add(sc, sc.items[0], "输出", "副 C 第一件，让第二个输出点也能打出伤害。");
+    for (const p of plan) for (const [it, f] of Object.entries(p.fixes)) if (f && f !== "减伤") add(p, it, "补" + f, FN_TIP[f]);
+    for (const p of [mc, sc, mt, st, util]) if (p) for (const it of p.items) add(p, it, p.label, "");
     const comp = {};
-    for (const p of itemsPlan) for (const it of p.items) for (const c of (M.items[it] || [])) comp[c] = (comp[c] || 0) + 1;
-    const components = Object.entries(comp).sort((a, b) => b[1] - a[1]);
+    for (const p of plan) for (const it of p.items) for (const c of (M.items[it] || [])) comp[c] = (comp[c] || 0) + 1;
+    return { plan, order, funcs, components: Object.entries(comp).sort((a, b) => b[1] - a[1]), mainC, mainT };
+  }
 
+  // ---------- 阵容评分 ----------
+  const grade = s => s >= 85 ? "S" : s >= 72 ? "A" : s >= 58 ? "B" : s >= 45 ? "C" : "D";
+  function evaluate(units, traitAnalysis) {
+    const n = Math.max(units.length, 1);
+    let fRaw = 0, bRaw = 0;
+    for (const u of units) {
+      const { score, role } = unitScore(u);
+      if (role === "T") fRaw += score;
+      else if (role === "F") { fRaw += score * 0.55; bRaw += score * 0.6; }
+      else bRaw += score;
+    }
+    const act = traitAnalysis.list.filter(x => x.tier > 0 && !x.unique);
+    for (const x of act) { fRaw += (FRONT_TRAITS[x.t] || 0) * x.tier * 6; bRaw += (BACK_TRAITS[x.t] || 0) * x.tier * 6; }
+    const scale = n / 10;
+    let frontScore = Math.min(100, fRaw / (470 * scale) * 100);
+    let backScore = Math.min(100, bRaw / (560 * scale) * 100);
+    const front = units.filter(u => ["T", "F"].includes(roleOf(u)));
+    const back = units.filter(u => !["T", "F"].includes(roleOf(u)));
+    const warnings = [];
+    const tanks = units.filter(u => roleOf(u) === "T").length;
+    if (tanks < 2) { frontScore *= 0.8; warnings.push(`真正的坦克只有 ${tanks} 个，主坦压力大，建议至少 2～3 个`); }
+    if (tanks > 5) { backScore *= 0.88; warnings.push(`坦克 ${tanks} 个偏多，输出可能不够`); }
+    if (back.length + units.filter(u => roleOf(u) === "F").length < 3) warnings.push("输出位不足 3 个，后期打不动");
+    const dmg = back.filter(u => u.c < 7);
+    const ap = dmg.filter(isMagic).length, ad = dmg.length - ap;
+    if (ap >= 2 && ad >= 2) warnings.push(`法系 ${ap} 个、物理 ${ad} 个混搭，装备分散，先保证两个主 C 做满`);
+    const items = planItems(units);
+    const utility = items.funcs.filter(f => f.ok).length / 4 * 100;
+    const depth = Math.min(act.reduce((s, x) => s + x.tier, 0), 16) / 16 * 100;
+    const overall = Math.round(frontScore * 0.35 + backScore * 0.4 + depth * 0.1 + utility * 0.15);
     return {
-      frontScore: Math.round(frontScore), backScore: Math.round(backScore), overall: Math.round(overall),
-      grade: grade(overall), front, back, warnings, itemsPlan, order, components,
-      tierAvg: TIER_STEP[Math.round(units.reduce((s, u) => s + TIER_STEP.indexOf(tierOf(u)), 0) / n)] || "B",
+      frontScore: Math.round(frontScore), backScore: Math.round(backScore), utility: Math.round(utility), depth: Math.round(depth),
+      overall, grade: grade(overall), front, back, warnings, items,
+      advice: items.mainT && items.mainC ? `用${items.mainT.n}承伤，把主要输出装集中给${items.mainC.n}。` : "",
     };
   }
 
-  root.S19Analysis = { evaluate, roleOf, tierOf, power };
+  root.S19Analysis = { evaluate, roleOf, tierOf, unitScore, planItems, isMagic };
 })(typeof window !== "undefined" ? window : globalThis);
 
 </script>
@@ -746,7 +815,7 @@ window.S19META = {
     const pct = Math.min(100, a.nonUnique / 9 * 100);
     $("#meter").innerHTML = `<div class="mt"><b class="${a.nonUnique >= 9 ? "okc" : ""}">${a.nonUnique}</b> / 9 个已激活非独有羁绊 · ${units.length} 人口</div>
       <div class="bar"><span style="width:${pct}%"></span></div>
-      <div class="traits">${tags(a, true)}</div>${units.length >= 4 ? anaBlock(units, a, true) : ""}`;
+      <div class="traits">${tags(a, true)}</div>${units.length >= 4 ? anaBlock(units, a) : ""}`;
   }
   function renderSearch() {
     const q = $("#search").value.trim();
@@ -777,56 +846,81 @@ window.S19META = {
       return `<span class="tt ${cls}" title="${x.bp ? "断点 " + x.bp.join("/") : "独有羁绊"}">${x.t} <small>${x.n}${x.bp ? " · " + nxt : ""}</small></span>`;
     }).join("");
   }
+  const A = window.S19Analysis, M = window.S19META;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // 弈子方块：费用色 + 首字 + 角标（合奏 / 补）+ 单卡评分
+  function tile(u, tag) {
+    const s = A.unitScore(u);
+    const co = u.e === "Sona" || curCollab().has(u.e);
+    const t = tag || (co ? "合奏" : "");
+    return `<div class="tile c${u.c}" title="${esc(M.roleName[s.role])} · ${esc(u.t.join(" / "))} · 单卡评分 ${s.score}（同费用${s.role === "T" ? "坦克" : "输出"}属性 ×${s.norm.toFixed(2)}，强度 ${A.tierOf(u)}）${u.lock ? "\n需解锁：" + esc(u.lock) : ""}">
+      <div class="face"><b>${u.c}</b><span>${esc(u.n.slice(0, 1))}</span>${t ? `<i class="${t === "补" ? "add" : ""}">${t}</i>` : ""}</div>
+      <div class="nm">${esc(u.n.replace(/\(.*\)/, ""))}</div><div class="us">${M.roleName[s.role]} ${s.score}</div></div>`;
+  }
+  const tiles = (units, tagFn) => `<div class="tiles">${units.slice().sort((a, c) => c.c - a.c || A.unitScore(c).score - A.unitScore(a).score).map(u => tile(u, tagFn && tagFn(u))).join("")}</div>`;
+  const pills = an => `<div class="pills">${an.list.filter(x => x.tier > 0 && !x.unique).map(x => `<span class="pill t${Math.min(x.tier, 4)}"><b>${x.n}</b>${esc(x.t)}</span>`).join("")}</div>`;
+  const ICON_CLS = it => /蓝霸符|适应性头盔|朔极|正义|大天使|圣盾|振奋/.test(it) ? "mana" : /狂徒|石像鬼|巨龙|棘刺|日炎|坚定|冕卫|薄暮|水银|离子/.test(it) ? "tank" : /珠光|灭世|虚空|莫雷洛|鬼索|纳什|海克斯/.test(it) ? "ap" : "ad";
+  const icon = it => `<span class="ico ${ICON_CLS(it)}">${esc(it.slice(0, 1))}</span>`;
+  const NOTE = { mainC: { AP: "先做一件回蓝装。第二格可补回蓝，第三格补法强或技能暴击。", AD: "先做攻速或暴击装，有破甲需求时第三格换最后的轻语。", F: "吸血 + 斯特拉克保证站场，再补输出。", AS: "先保证切入后能活，再补暴击。" },
+    subC: { AP: "围绕回蓝和法强。", AD: "先攻速 / 暴击，再补破甲。", F: "大剑战士装：吸血、护盾、夜刃保命，三件齐了能单切后排。", AS: "暴击 + 吸血。" },
+    mainT: "先减伤，再堆生命值。", subT: "和主坦错开装备，补另一种抗性。", util: "站前排的功能位，带团队功能装，自己不需要输出装。" };
+  function itemSection(v, open) {
+    const o = v.items.order; if (!o.length) return "";
+    const first = o[0];
+    const prio = `<div class="first">${icon(first.item)}<div><div class="ft"><em>${first.tag}</em> <b>${esc(first.item)}</b> <span>给${esc(first.who)}</span></div>
+      <div class="cp">${first.comps.join(" ＋ ")}</div><div class="why">${esc(first.why)}</div></div></div>`;
+    const rest = o.slice(1, 8).map((x, i) => `<li><span class="no">${i + 2}.</span>${icon(x.item)}<div><div class="ft"><em>${esc(x.tag)}</em> <b>${esc(x.item)}</b> <span>给${esc(x.who)}</span></div>
+      <div class="cp">${x.comps.join(" ＋ ")}</div>${x.why ? `<div class="why">${esc(x.why)}</div>` : ""}</div></li>`).join("");
+    const funcs = `<div class="funcs">${v.items.funcs.map(f => `<span class="${f.ok ? "ok" : "no"}" title="${esc(f.by.join("、") || "未覆盖")}">${f.ok ? "✓" : "✗"} ${f.f}</span>`).join("")}</div>`;
+    const cards = v.items.plan.map(p => {
+      const note = typeof NOTE[p.kind] === "string" ? NOTE[p.kind] : (NOTE[p.kind] || {})[p.role || A.roleOf(p.unit)] || "";
+      return `<div class="hold"><h5>${esc(p.label)} · ${esc(p.unit.n)}</h5>
+        ${p.items.map(it => `<div class="ir">${icon(it)}<div><b>${esc(it)}</b>${p.fixes[it] ? `<em class="fx">补${p.fixes[it]}</em>` : ""}<small>${(M.items[it] || []).join(" ＋ ")}</small></div></div>`).join("")}
+        ${p.alts.length ? `<div class="alt">可替换 · ${p.alts.map(esc).join("、")}</div>` : ""}<div class="why">${esc(note)}</div></div>`;
+    }).join("");
+    const comps = v.items.components.map(([c, n]) => `<b>${c}</b>×${n}`).join("　");
+    return `${prio}<details class="more" ${open ? "" : ""}><summary>查看合成顺序和完整出装</summary><ol class="order">${rest}</ol>
+      ${funcs}<div class="holds">${cards}</div><div class="comps">散件需求：${comps}　· 有两个拳套随时可合窃贼手套</div></details>`;
+  }
+  function scoreBlock(v) {
+    const s = (cls, name, val) => `<div class="sc ${cls}"><div>${name}<b>${val}</b></div><div class="bar"><span style="width:${val}%"></span></div></div>`;
+    return `<div class="scores">${s("f", "前排", v.frontScore)}${s("b", "后排", v.backScore)}${s("u", "功能装", v.utility)}${s("", "综合", v.overall)}</div>`;
+  }
+  function anaBlock(units, traitA) {
+    const v = A.evaluate(units, traitA);
+    return `${scoreBlock(v)}${v.warnings.map(w => `<div class="wn">⚠ ${esc(w)}</div>`).join("")}
+      <div class="adv"><h4>整体建议</h4><p>${esc(v.advice)}</p><p>装备优先围绕${esc(v.items.mainC ? v.items.mainC.n : "主 C")}启动和主坦承伤。主坦能撑住后，把剩余散件转给副输出和功能位。</p></div>${itemSection(v)}`;
+  }
   function transition(u, f) {
     const fs = new Set(f.units.map(x => x.e)), us = new Set(u.units.map(x => x.e));
     const keep = u.units.filter(x => fs.has(x.e)), sell = u.units.filter(x => !fs.has(x.e)), buy = f.units.filter(x => !us.has(x.e));
-    return `<div class="trans"><div><h4>✅ 保留 ${keep.length}</h4>${keep.map(x => chip(x)).join("") || "—"}</div>
-      <div><h4>💰 解锁后卖掉 ${sell.length}</h4>${sell.map(x => chip(x)).join("") || "—"}</div>
-      <div><h4>🛒 补进 ${buy.length}</h4>${buy.map(x => chip(x)).join("") || "—"}</div></div>`;
+    return `<div class="trans"><p><b>保留</b>${keep.map(x => esc(x.n)).join("、") || "—"}</p><p><b>补入</b>${buy.map(x => esc(x.n)).join("、") || "—"}</p><p><b>换下</b>${sell.map(x => esc(x.n)).join("、") || "—"}</p></div>`;
   }
   const overlap = (a, b) => { const s = new Set(b.units.map(x => x.e)); return a.units.filter(x => s.has(x.e)).length; };
-  const A = window.S19Analysis, M = window.S19META;
-  function lanes(units) {
-    const sorted = units.slice().sort((a, c) => c.c - a.c);
-    const f = sorted.filter(u => ["T", "F"].includes(A.roleOf(u))), b = sorted.filter(u => !["T", "F"].includes(A.roleOf(u)));
-    const tt = x => `title="${M.roleName[A.roleOf(x)]} · ${x.t.join(" / ")}${x.lock ? "\n需解锁：" + x.lock : ""}"`;
-    return `<div class="lane f"><span>前排</span><div>${f.map(x => chip(x, "", tt(x))).join("") || "<i class='hint'>无</i>"}</div></div>
-      <div class="lane b"><span>后排</span><div>${b.map(x => chip(x, "", tt(x))).join("") || "<i class='hint'>无</i>"}</div></div>`;
-  }
-  function scoreBars(v) {
-    const s = (cls, name, val) => `<div class="sc ${cls}"><div>${name}<b>${val}</b></div><div class="bar"><span style="width:${val}%"></span></div></div>`;
-    return `<div class="scores">${s("f", `前排 · ${v.front.length} 人`, v.frontScore)}${s("b", `后排 · ${v.back.length} 人`, v.backScore)}${s("", "综合强度", v.overall)}</div>`;
-  }
-  function anaBlock(units, traitA, open) {
-    const v = A.evaluate(units, traitA);
-    const items = v.itemsPlan.map(p => `<div class="it"><h5><span class="lb">${p.label}</span>${p.unit.n}<em>${M.roleName[p.role]} · ${p.source}</em></h5>
-      <ul>${p.items.map(it => `<li>${it}<small>${(M.items[it] || []).join(" + ")}</small></li>`).join("")}</ul></div>`).join("");
-    const prio = v.order.slice(0, 8).map(o => `<span>${o.item} <small>${o.who}</small></span>`).join("");
-    const comps = v.components.map(([c, n]) => `<b>${c}</b>×${n}`).join("　");
-    return `${scoreBars(v)}${v.warnings.map(w => `<div class="wn">⚠ ${w}</div>`).join("")}
-      <details class="ana" ${open ? "open" : ""}><summary>装备推荐 & 合装顺序</summary>
-        <div class="items">${items}</div>
-        <div class="prio">${prio}</div>
-        <div class="comps">散件需求：${comps}　· 有两个拳套可随时合窃贼手套</div>
-      </details>`;
-  }
-  function board(b, kind, i, finals) {
+  const gold = units => units.reduce((s, x) => s + x.c, 0);
+  function board(b, kind, i, others) {
     const u = b.units;
-    const v = A.evaluate(u, b.analysis);
-    const lockedN = u.filter(x => x.lock && !["Sona", "Smeech"].includes(x.e)).length;
-    let head, extra = "";
     if (kind === "u") {
-      head = `<span class="badge ${b.analysis.nonUnique >= 9 ? "ok" : "bad"}">${b.analysis.nonUnique} 羁绊</span><span class="badge">合奏 ${b.analysis.counts["合奏"] || 0}</span><span class="badge">总费用 ${u.reduce((s, x) => s + x.c, 0)}</span><span class="badge">过渡强度 ${v.overall}</span>`;
-      if (finals.length) {
-        const f = finals.slice().sort((x, y) => overlap(b, y) - overlap(b, x))[0];
-        extra = `<details class="tr"><summary>点击获得变阵 → 大成方案 ${finals.indexOf(f) + 1}（共用 ${overlap(b, f)} 张）</summary>${transition(b, f)}</details>
-          <button class="lnk" data-use="${u.map(x => x.e).join("|")}">用这套作为当前阵容</button>`;
-      }
-      return `<div class="board"><div class="bh"><b>解锁方案 ${i + 1}</b>${head}</div>${lanes(u)}<div class="traits">${tags(b.analysis, false)}</div>${extra}</div>`;
+      const v = A.evaluate(u, b.analysis);
+      const f = others.length ? others.slice().sort((x, y) => overlap(b, y) - overlap(b, x))[0] : null;
+      return `<div class="board"><div class="bh"><div><h3>9 级 · 解锁方案 ${i + 1}</h3><p>同时激活 ${b.analysis.nonUnique} 个非独有羁绊${b.analysis.nonUnique >= 9 ? "，满足史密奇解锁" : "，还差 " + (9 - b.analysis.nonUnique) + " 个"}</p></div><span class="grade ${v.grade}">${v.grade}</span></div>
+        <div class="meta"><span class="tag ${b.analysis.nonUnique >= 9 ? "ok" : "bad"}">${b.analysis.nonUnique} 羁绊</span>${u.length} 人口 · 合奏 ${b.analysis.counts["合奏"] || 0} · ${gold(u)} 金 · 过渡强度 ${v.overall}</div>
+        ${tiles(u)}${pills(b.analysis)}
+        ${f ? `<details class="tr"><summary>点击获得变阵 → 大成方案 ${others.indexOf(f) + 1}（共用 ${overlap(b, f)} 张）</summary>${transition(b, f)}</details>` : ""}
+        <button class="lnk" data-use="${u.map(x => x.e).join("|")}">用这套作为当前阵容</button></div>`;
     }
-    head = `<span class="badge">合奏 ${b.analysis.counts["合奏"] || 0}</span><span class="badge">${u.length} 人口</span>${lockedN ? `<span class="badge">含 ${lockedN} 张需解锁</span>` : ""}<span class="grade ${v.grade}" title="综合 ${v.overall}">${v.grade}</span>`;
-    return `<div class="board ${i === 0 ? "top" : ""}"><div class="bh"><b>大成方案 ${i + 1}</b>${head}</div>${lanes(u)}
-      <div class="traits">${tags(b.analysis, false)}</div>${anaBlock(u, b.analysis, i === 0)}</div>`;
+    const v = A.evaluate(u, b.analysis);
+    const from = others.length ? others.slice().sort((x, y) => overlap(y, b) - overlap(x, b))[0] : null;
+    const fromSet = from ? new Set(from.units.map(x => x.e)) : null;
+    const lockedN = u.filter(x => x.lock && !["Sona", "Smeech"].includes(x.e)).length;
+    const sevens = u.filter(x => x.c === 7).length;
+    return `<div class="board ${i === 0 ? "top" : ""}"><div class="bh"><div><h3>${state.finalSize} 级 琴女大成 · 方案 ${i + 1}</h3>
+        <p>${from ? `已衔接解锁方案 ${others.indexOf(from) + 1} · ` : ""}灵光一闪需累计 20 次</p></div><span class="grade ${v.grade}" title="综合 ${v.overall}">${v.grade}</span></div>
+      <div class="meta"><span class="tag ok">${sevens >= 2 ? "双 7 费" : sevens + " 张 7 费"}</span>${u.length} 人口 · ${b.analysis.nonUnique} 羁绊 · ${gold(u)} 金${lockedN ? ` · 含 ${lockedN} 张需解锁` : ""}</div>
+      ${tiles(u, x => fromSet && !fromSet.has(x.e) ? (x.e === "Sona" || curCollab().has(x.e) ? "合奏" : "补") : "")}${pills(b.analysis)}
+      ${from ? transition(from, b).replace('<div class="trans">', '<div class="trans flat">') : ""}
+      <p class="guest"><b>琴女客串</b>${esc(state.sonaBand)}</p>
+      ${anaBlock(u, b.analysis)}</div>`;
   }
 
   let timer = null;
@@ -849,7 +943,7 @@ window.S19META = {
         <section><h2>① 9 级解锁史密奇 <small>${state.unlockSize} 人口凑 9 个非独有羁绊${+state.collabMin ? `，上场合奏 ≥${state.collabMin}（顺带推进娑娜）` : ""}${state.pinned.length ? "，已锁定当前阵容" : ""}</small></h2>
           ${r.unlocks.length ? r.unlocks.map((b, i) => board(b, "u", i, r.finals)).join("") : `<p class="warn">没找到方案：试试放宽最高费用、降低上场合奏数、减少锁定/禁用，或勾选已解锁棋子。</p>`}</section>
         <section><h2>② 速 10 大成 <small>按综合强度排序 · 娑娜（音乐总监选 ${state.sonaBand}）+ 史密奇 + 合奏，${state.finalSize} 人口</small></h2>
-          ${r.finals.map((b, i) => board(b, "f", i, r.finals)).join("")}</section>
+          ${r.finals.map((b, i) => board(b, "f", i, r.unlocks)).join("")}</section>
         <p class="hint">用时 ${Math.round(performance.now() - t0)} ms · 方案由搜索算法按羁绊数量/档位/费用打分生成，不代表实战胜率；站位与装备请自行判断。</p>`;
     }, 30);
   }

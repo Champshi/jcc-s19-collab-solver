@@ -86,8 +86,13 @@
     if ((a.counts["合奏"] || 0) < 3) s -= 20; // 大成至少 娑娜 + 两张合奏
     const es = new Set(units.map(u => u.e));
     for (const p of S.packages || []) if (p.every(e => es.has(e))) s += 15;
+    const SA = root.S19Analysis;
+    if (SA) { // 用单卡评分（属性归一化 × 强度评级）代替单纯费用
+      const tanks = units.filter(u => SA.roleOf(u) === "T").length;
+      if (tanks < 2) s -= 25; else if (tanks > 5) s -= 10;
+    }
     for (const u of units) {
-      s += u.c * 1.6;
+      s += SA ? SA.unitScore(u).score * 0.12 : u.c * 1.6;
       // 有没激活任何非独有羁绊的弈子，扣分
       const useful = u.t.some(t => S.traits[t] && tierOf(t, a.counts[t]) > 0);
       if (!useful && u.c < 7) s -= 6;

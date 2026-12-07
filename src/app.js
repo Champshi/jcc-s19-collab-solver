@@ -43,7 +43,7 @@
     const pct = Math.min(100, a.nonUnique / 9 * 100);
     $("#meter").innerHTML = `<div class="mt"><b class="${a.nonUnique >= 9 ? "okc" : ""}">${a.nonUnique}</b> / 9 个已激活非独有羁绊 · ${units.length} 人口</div>
       <div class="bar"><span style="width:${pct}%"></span></div>
-      <div class="traits">${tags(a, true)}</div>${units.length >= 4 ? anaBlock(units, a, true) : ""}`;
+      <div class="traits">${tags(a, true)}</div>${units.length >= 4 ? anaBlock(units, a) : ""}`;
   }
   function renderSearch() {
     const q = $("#search").value.trim();
@@ -74,56 +74,81 @@
       return `<span class="tt ${cls}" title="${x.bp ? "断点 " + x.bp.join("/") : "独有羁绊"}">${x.t} <small>${x.n}${x.bp ? " · " + nxt : ""}</small></span>`;
     }).join("");
   }
+  const A = window.S19Analysis, M = window.S19META;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // 弈子方块：费用色 + 首字 + 角标（合奏 / 补）+ 单卡评分
+  function tile(u, tag) {
+    const s = A.unitScore(u);
+    const co = u.e === "Sona" || curCollab().has(u.e);
+    const t = tag || (co ? "合奏" : "");
+    return `<div class="tile c${u.c}" title="${esc(M.roleName[s.role])} · ${esc(u.t.join(" / "))} · 单卡评分 ${s.score}（同费用${s.role === "T" ? "坦克" : "输出"}属性 ×${s.norm.toFixed(2)}，强度 ${A.tierOf(u)}）${u.lock ? "\n需解锁：" + esc(u.lock) : ""}">
+      <div class="face"><b>${u.c}</b><span>${esc(u.n.slice(0, 1))}</span>${t ? `<i class="${t === "补" ? "add" : ""}">${t}</i>` : ""}</div>
+      <div class="nm">${esc(u.n.replace(/\(.*\)/, ""))}</div><div class="us">${M.roleName[s.role]} ${s.score}</div></div>`;
+  }
+  const tiles = (units, tagFn) => `<div class="tiles">${units.slice().sort((a, c) => c.c - a.c || A.unitScore(c).score - A.unitScore(a).score).map(u => tile(u, tagFn && tagFn(u))).join("")}</div>`;
+  const pills = an => `<div class="pills">${an.list.filter(x => x.tier > 0 && !x.unique).map(x => `<span class="pill t${Math.min(x.tier, 4)}"><b>${x.n}</b>${esc(x.t)}</span>`).join("")}</div>`;
+  const ICON_CLS = it => /蓝霸符|适应性头盔|朔极|正义|大天使|圣盾|振奋/.test(it) ? "mana" : /狂徒|石像鬼|巨龙|棘刺|日炎|坚定|冕卫|薄暮|水银|离子/.test(it) ? "tank" : /珠光|灭世|虚空|莫雷洛|鬼索|纳什|海克斯/.test(it) ? "ap" : "ad";
+  const icon = it => `<span class="ico ${ICON_CLS(it)}">${esc(it.slice(0, 1))}</span>`;
+  const NOTE = { mainC: { AP: "先做一件回蓝装。第二格可补回蓝，第三格补法强或技能暴击。", AD: "先做攻速或暴击装，有破甲需求时第三格换最后的轻语。", F: "吸血 + 斯特拉克保证站场，再补输出。", AS: "先保证切入后能活，再补暴击。" },
+    subC: { AP: "围绕回蓝和法强。", AD: "先攻速 / 暴击，再补破甲。", F: "大剑战士装：吸血、护盾、夜刃保命，三件齐了能单切后排。", AS: "暴击 + 吸血。" },
+    mainT: "先减伤，再堆生命值。", subT: "和主坦错开装备，补另一种抗性。", util: "站前排的功能位，带团队功能装，自己不需要输出装。" };
+  function itemSection(v, open) {
+    const o = v.items.order; if (!o.length) return "";
+    const first = o[0];
+    const prio = `<div class="first">${icon(first.item)}<div><div class="ft"><em>${first.tag}</em> <b>${esc(first.item)}</b> <span>给${esc(first.who)}</span></div>
+      <div class="cp">${first.comps.join(" ＋ ")}</div><div class="why">${esc(first.why)}</div></div></div>`;
+    const rest = o.slice(1, 8).map((x, i) => `<li><span class="no">${i + 2}.</span>${icon(x.item)}<div><div class="ft"><em>${esc(x.tag)}</em> <b>${esc(x.item)}</b> <span>给${esc(x.who)}</span></div>
+      <div class="cp">${x.comps.join(" ＋ ")}</div>${x.why ? `<div class="why">${esc(x.why)}</div>` : ""}</div></li>`).join("");
+    const funcs = `<div class="funcs">${v.items.funcs.map(f => `<span class="${f.ok ? "ok" : "no"}" title="${esc(f.by.join("、") || "未覆盖")}">${f.ok ? "✓" : "✗"} ${f.f}</span>`).join("")}</div>`;
+    const cards = v.items.plan.map(p => {
+      const note = typeof NOTE[p.kind] === "string" ? NOTE[p.kind] : (NOTE[p.kind] || {})[p.role || A.roleOf(p.unit)] || "";
+      return `<div class="hold"><h5>${esc(p.label)} · ${esc(p.unit.n)}</h5>
+        ${p.items.map(it => `<div class="ir">${icon(it)}<div><b>${esc(it)}</b>${p.fixes[it] ? `<em class="fx">补${p.fixes[it]}</em>` : ""}<small>${(M.items[it] || []).join(" ＋ ")}</small></div></div>`).join("")}
+        ${p.alts.length ? `<div class="alt">可替换 · ${p.alts.map(esc).join("、")}</div>` : ""}<div class="why">${esc(note)}</div></div>`;
+    }).join("");
+    const comps = v.items.components.map(([c, n]) => `<b>${c}</b>×${n}`).join("　");
+    return `${prio}<details class="more" ${open ? "" : ""}><summary>查看合成顺序和完整出装</summary><ol class="order">${rest}</ol>
+      ${funcs}<div class="holds">${cards}</div><div class="comps">散件需求：${comps}　· 有两个拳套随时可合窃贼手套</div></details>`;
+  }
+  function scoreBlock(v) {
+    const s = (cls, name, val) => `<div class="sc ${cls}"><div>${name}<b>${val}</b></div><div class="bar"><span style="width:${val}%"></span></div></div>`;
+    return `<div class="scores">${s("f", "前排", v.frontScore)}${s("b", "后排", v.backScore)}${s("u", "功能装", v.utility)}${s("", "综合", v.overall)}</div>`;
+  }
+  function anaBlock(units, traitA) {
+    const v = A.evaluate(units, traitA);
+    return `${scoreBlock(v)}${v.warnings.map(w => `<div class="wn">⚠ ${esc(w)}</div>`).join("")}
+      <div class="adv"><h4>整体建议</h4><p>${esc(v.advice)}</p><p>装备优先围绕${esc(v.items.mainC ? v.items.mainC.n : "主 C")}启动和主坦承伤。主坦能撑住后，把剩余散件转给副输出和功能位。</p></div>${itemSection(v)}`;
+  }
   function transition(u, f) {
     const fs = new Set(f.units.map(x => x.e)), us = new Set(u.units.map(x => x.e));
     const keep = u.units.filter(x => fs.has(x.e)), sell = u.units.filter(x => !fs.has(x.e)), buy = f.units.filter(x => !us.has(x.e));
-    return `<div class="trans"><div><h4>✅ 保留 ${keep.length}</h4>${keep.map(x => chip(x)).join("") || "—"}</div>
-      <div><h4>💰 解锁后卖掉 ${sell.length}</h4>${sell.map(x => chip(x)).join("") || "—"}</div>
-      <div><h4>🛒 补进 ${buy.length}</h4>${buy.map(x => chip(x)).join("") || "—"}</div></div>`;
+    return `<div class="trans"><p><b>保留</b>${keep.map(x => esc(x.n)).join("、") || "—"}</p><p><b>补入</b>${buy.map(x => esc(x.n)).join("、") || "—"}</p><p><b>换下</b>${sell.map(x => esc(x.n)).join("、") || "—"}</p></div>`;
   }
   const overlap = (a, b) => { const s = new Set(b.units.map(x => x.e)); return a.units.filter(x => s.has(x.e)).length; };
-  const A = window.S19Analysis, M = window.S19META;
-  function lanes(units) {
-    const sorted = units.slice().sort((a, c) => c.c - a.c);
-    const f = sorted.filter(u => ["T", "F"].includes(A.roleOf(u))), b = sorted.filter(u => !["T", "F"].includes(A.roleOf(u)));
-    const tt = x => `title="${M.roleName[A.roleOf(x)]} · ${x.t.join(" / ")}${x.lock ? "\n需解锁：" + x.lock : ""}"`;
-    return `<div class="lane f"><span>前排</span><div>${f.map(x => chip(x, "", tt(x))).join("") || "<i class='hint'>无</i>"}</div></div>
-      <div class="lane b"><span>后排</span><div>${b.map(x => chip(x, "", tt(x))).join("") || "<i class='hint'>无</i>"}</div></div>`;
-  }
-  function scoreBars(v) {
-    const s = (cls, name, val) => `<div class="sc ${cls}"><div>${name}<b>${val}</b></div><div class="bar"><span style="width:${val}%"></span></div></div>`;
-    return `<div class="scores">${s("f", `前排 · ${v.front.length} 人`, v.frontScore)}${s("b", `后排 · ${v.back.length} 人`, v.backScore)}${s("", "综合强度", v.overall)}</div>`;
-  }
-  function anaBlock(units, traitA, open) {
-    const v = A.evaluate(units, traitA);
-    const items = v.itemsPlan.map(p => `<div class="it"><h5><span class="lb">${p.label}</span>${p.unit.n}<em>${M.roleName[p.role]} · ${p.source}</em></h5>
-      <ul>${p.items.map(it => `<li>${it}<small>${(M.items[it] || []).join(" + ")}</small></li>`).join("")}</ul></div>`).join("");
-    const prio = v.order.slice(0, 8).map(o => `<span>${o.item} <small>${o.who}</small></span>`).join("");
-    const comps = v.components.map(([c, n]) => `<b>${c}</b>×${n}`).join("　");
-    return `${scoreBars(v)}${v.warnings.map(w => `<div class="wn">⚠ ${w}</div>`).join("")}
-      <details class="ana" ${open ? "open" : ""}><summary>装备推荐 & 合装顺序</summary>
-        <div class="items">${items}</div>
-        <div class="prio">${prio}</div>
-        <div class="comps">散件需求：${comps}　· 有两个拳套可随时合窃贼手套</div>
-      </details>`;
-  }
-  function board(b, kind, i, finals) {
+  const gold = units => units.reduce((s, x) => s + x.c, 0);
+  function board(b, kind, i, others) {
     const u = b.units;
-    const v = A.evaluate(u, b.analysis);
-    const lockedN = u.filter(x => x.lock && !["Sona", "Smeech"].includes(x.e)).length;
-    let head, extra = "";
     if (kind === "u") {
-      head = `<span class="badge ${b.analysis.nonUnique >= 9 ? "ok" : "bad"}">${b.analysis.nonUnique} 羁绊</span><span class="badge">合奏 ${b.analysis.counts["合奏"] || 0}</span><span class="badge">总费用 ${u.reduce((s, x) => s + x.c, 0)}</span><span class="badge">过渡强度 ${v.overall}</span>`;
-      if (finals.length) {
-        const f = finals.slice().sort((x, y) => overlap(b, y) - overlap(b, x))[0];
-        extra = `<details class="tr"><summary>点击获得变阵 → 大成方案 ${finals.indexOf(f) + 1}（共用 ${overlap(b, f)} 张）</summary>${transition(b, f)}</details>
-          <button class="lnk" data-use="${u.map(x => x.e).join("|")}">用这套作为当前阵容</button>`;
-      }
-      return `<div class="board"><div class="bh"><b>解锁方案 ${i + 1}</b>${head}</div>${lanes(u)}<div class="traits">${tags(b.analysis, false)}</div>${extra}</div>`;
+      const v = A.evaluate(u, b.analysis);
+      const f = others.length ? others.slice().sort((x, y) => overlap(b, y) - overlap(b, x))[0] : null;
+      return `<div class="board"><div class="bh"><div><h3>9 级 · 解锁方案 ${i + 1}</h3><p>同时激活 ${b.analysis.nonUnique} 个非独有羁绊${b.analysis.nonUnique >= 9 ? "，满足史密奇解锁" : "，还差 " + (9 - b.analysis.nonUnique) + " 个"}</p></div><span class="grade ${v.grade}">${v.grade}</span></div>
+        <div class="meta"><span class="tag ${b.analysis.nonUnique >= 9 ? "ok" : "bad"}">${b.analysis.nonUnique} 羁绊</span>${u.length} 人口 · 合奏 ${b.analysis.counts["合奏"] || 0} · ${gold(u)} 金 · 过渡强度 ${v.overall}</div>
+        ${tiles(u)}${pills(b.analysis)}
+        ${f ? `<details class="tr"><summary>点击获得变阵 → 大成方案 ${others.indexOf(f) + 1}（共用 ${overlap(b, f)} 张）</summary>${transition(b, f)}</details>` : ""}
+        <button class="lnk" data-use="${u.map(x => x.e).join("|")}">用这套作为当前阵容</button></div>`;
     }
-    head = `<span class="badge">合奏 ${b.analysis.counts["合奏"] || 0}</span><span class="badge">${u.length} 人口</span>${lockedN ? `<span class="badge">含 ${lockedN} 张需解锁</span>` : ""}<span class="grade ${v.grade}" title="综合 ${v.overall}">${v.grade}</span>`;
-    return `<div class="board ${i === 0 ? "top" : ""}"><div class="bh"><b>大成方案 ${i + 1}</b>${head}</div>${lanes(u)}
-      <div class="traits">${tags(b.analysis, false)}</div>${anaBlock(u, b.analysis, i === 0)}</div>`;
+    const v = A.evaluate(u, b.analysis);
+    const from = others.length ? others.slice().sort((x, y) => overlap(y, b) - overlap(x, b))[0] : null;
+    const fromSet = from ? new Set(from.units.map(x => x.e)) : null;
+    const lockedN = u.filter(x => x.lock && !["Sona", "Smeech"].includes(x.e)).length;
+    const sevens = u.filter(x => x.c === 7).length;
+    return `<div class="board ${i === 0 ? "top" : ""}"><div class="bh"><div><h3>${state.finalSize} 级 琴女大成 · 方案 ${i + 1}</h3>
+        <p>${from ? `已衔接解锁方案 ${others.indexOf(from) + 1} · ` : ""}灵光一闪需累计 20 次</p></div><span class="grade ${v.grade}" title="综合 ${v.overall}">${v.grade}</span></div>
+      <div class="meta"><span class="tag ok">${sevens >= 2 ? "双 7 费" : sevens + " 张 7 费"}</span>${u.length} 人口 · ${b.analysis.nonUnique} 羁绊 · ${gold(u)} 金${lockedN ? ` · 含 ${lockedN} 张需解锁` : ""}</div>
+      ${tiles(u, x => fromSet && !fromSet.has(x.e) ? (x.e === "Sona" || curCollab().has(x.e) ? "合奏" : "补") : "")}${pills(b.analysis)}
+      ${from ? transition(from, b).replace('<div class="trans">', '<div class="trans flat">') : ""}
+      <p class="guest"><b>琴女客串</b>${esc(state.sonaBand)}</p>
+      ${anaBlock(u, b.analysis)}</div>`;
   }
 
   let timer = null;
@@ -146,7 +171,7 @@
         <section><h2>① 9 级解锁史密奇 <small>${state.unlockSize} 人口凑 9 个非独有羁绊${+state.collabMin ? `，上场合奏 ≥${state.collabMin}（顺带推进娑娜）` : ""}${state.pinned.length ? "，已锁定当前阵容" : ""}</small></h2>
           ${r.unlocks.length ? r.unlocks.map((b, i) => board(b, "u", i, r.finals)).join("") : `<p class="warn">没找到方案：试试放宽最高费用、降低上场合奏数、减少锁定/禁用，或勾选已解锁棋子。</p>`}</section>
         <section><h2>② 速 10 大成 <small>按综合强度排序 · 娑娜（音乐总监选 ${state.sonaBand}）+ 史密奇 + 合奏，${state.finalSize} 人口</small></h2>
-          ${r.finals.map((b, i) => board(b, "f", i, r.finals)).join("")}</section>
+          ${r.finals.map((b, i) => board(b, "f", i, r.unlocks)).join("")}</section>
         <p class="hint">用时 ${Math.round(performance.now() - t0)} ms · 方案由搜索算法按羁绊数量/档位/费用打分生成，不代表实战胜率；站位与装备请自行判断。</p>`;
     }, 30);
   }
